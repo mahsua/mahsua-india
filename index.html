@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAHSUA India - Home</title>
+    <!-- Load Tailwind CSS from CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use the Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* 1. Added CSS rule for h2 to center align text */
+        h2 { 
+            text-align: center;
+        }
+
+        /* Light mode styles */
+        html.light {
+            background-color: #f0f4f8; /* A very light, cool gray */
+            color: #333; /* Darker text for readability */
+        }
+        
+        .light .bg-white {
+            background-color: white;
+        }
+        .light .bg-gray-50 {
+            background-color: #f9fafb;
+        }
+        .light .bg-gray-100 {
+            background-color: #f3f4f6;
+        }
+        .light .text-gray-800 {
+            color: #1f2937;
+        }
+        .light .text-gray-600 {
+            color: #4b5563;
+        }
+        .light .border-gray-300 {
+            border-color: #d1d5db;
+        }
+
+        /* Dark mode styles with improved contrast */
+        html.dark {
+            background-color: #121212; /* A deeper, but not pure black, background */
+            color: #e0e0e0; /* A very light gray for general text */
+        }
+
+        .dark .bg-white {
+            background-color: #1e1e1e; /* Card and container background */
+        }
+        .dark .bg-gray-50 {
+            background-color: #1e1e1e; /* Another container color */
+        }
+        .dark .bg-gray-100 {
+            background-color: #1e1e1e;
+        }
+        .dark .text-gray-800 {
+            color: #e0e0e0; /* Main headings and important text */
+        }
+        .dark .text-gray-600 {
+            color: #a0a0a0; /* Sub-headings and body text */
+        }
+        .dark .border-gray-300 {
+            border-color: #444; /* Borders */
+        }
+        .dark .bg-gray-800 {
+            background-color: #1e1e1e; /* Footer background */
+        }
+        .dark .bg-gray-900 {
+            background-color: #121212; /* Navbar background */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Section - A responsive navigation bar with a logo and a mobile menu button. -->
+    <header class="bg-white dark:bg-gray-900 shadow-md sticky top-0 z-50 rounded-b-xl">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/Site Title -->
+            <a href="#" class="text-2xl font-bold text-gray-800 dark:text-white tracking-wide">MAHSUA India</a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#hero" class="text-gray-600 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-500 transition duration-300 font-medium">Home</a>
+                <a href="#about" class="text-gray-600 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-500 transition duration-300 font-medium">About Us</a>
+                <a href="#products" class="text-gray-600 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-500 transition duration-300 font-medium">Products</a>
+                <a href="#contact" class="text-gray-600 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-500 transition duration-300 font-medium">Contact</a>
+                
+                <!-- Dark Mode Toggle Button -->
+                <button id="theme-toggle" class="text-gray-500 dark:text-gray-400 hover:text-pink-600 dark:hover:text-pink-500 transition duration-300 focus:outline-none">
+                    <!-- Sun icon for light mode -->
+                    <svg id="theme-toggle-light-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.356 2.644a1 1 0 00-1.414 0l-.707.707a1 1 0 001.414 1.414l.707-.707a1 1 0 000-1.414zm-8.712 0a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zM10 5a5 5 0 100 10 5 5 0 000-10zm0 11a1 1 0 100-2 1 1 0 000 2zm7.07-5.657a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707a1 1 0 000-1.414zM3.657 14.356a1 1 0 011.414 0l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414zM2 10a1 1 0 011-1h1a1 1 0 110 2H3a1 1 0 01-1-1zm15 0a1 1 0 011-1h1a1 1 0 110 2h-1a1 1 0 01-1-1zm-9.356 4.356a1 1 0 000 1.414l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 0zM14.356 3.644a1 1 0 010 1.414l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414z"/>
+                    </svg>
+                    <!-- Moon icon for dark mode -->
+                    <svg id="theme-toggle-dark-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu (initially hidden) -->
+        <div id="mobile-menu" class="md:hidden hidden bg-gray-50 dark:bg-gray-800 py-4 px-4 sm:px-6">
+            <a href="#hero" class="block py-2 text-gray-600 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-500 transition duration-300 font-medium border-b border-gray-200 dark:border-gray-700">Home</a>
+            <a href="#about" class="block py-2 text-gray-600 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-500 transition duration-300 font-medium border-b border-gray-200 dark:border-gray-700">About Us</a>
+            <a href="#products" class="block py-2 text-gray-600 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-500 transition duration-300 font-medium border-b border-gray-200 dark:border-gray-700">Products</a>
+            <a href="#contact" class="block py-2 text-gray-600 dark:text-gray-300 hover:text-pink-600 dark:hover:text-pink-500 transition duration-300 font-medium border-b border-gray-200 dark:border-gray-700">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 
+            Hero Section - Vibrant blue gradient background with call-to-action buttons.
+        -->
+        <section id="hero" class="bg-gradient-to-r from-blue-500 to-green-500 text-white py-20 md:py-32 text-center rounded-b-3xl shadow-xl">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 text-shadow-lg">
+                    Your Gateway to Growth, Innovation & Self-Improvement
+                </h1>
+                <p class="text-lg md:text-xl max-w-2xl mx-auto mb-10 opacity-90">
+                    At MAHSUA India, we are more than an organization — we are a women-led ecosystem of innovation, learning, creativity, and empowerment. From cutting-edge digital solutions to impactful educational resources, our mission is simple: to help businesses grow and individuals thrive in a rapidly changing world.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <a href="#products" class="inline-block bg-pink-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-pink-700 transition duration-300 transform hover:scale-105">
+                        🚀 Explore Our Products
+                    </a>
+                    <a href="#contact-form" class="inline-block bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded-full hover:bg-white hover:text-blue-600 transition duration-300 transform hover:scale-105">
+                        📞 Contact Us Today
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section - Pink accent on mission statement. -->
+        <section id="about" class="py-16 md:py-24 bg-white dark:bg-gray-900 rounded-xl shadow-lg my-12 mx-4 sm:mx-8 md:mx-16">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl text-center">
+                <h2 class="text-3xl font-bold text-sky-400 dark:text-white mb-4">About MAHSUA</h2>
+                <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                    MAHSUA India is a forward-thinking organization built on values of innovation, inclusivity, and impact. Founded with the vision of creating accessible solutions for everyone, we combine creativity with technology to bring ideas to life.
+                </p>
+                <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                    We are proud to be women-led, focusing on delivering reliable, practical, and human-centered solutions across diverse industries. Whether it’s helping a business establish its digital presence, enabling students with open learning, or publishing insightful knowledge resources, MAHSUA stands as a trusted partner for progress.
+                </p>
+                <p class="text-xl font-bold mt-8 text-pink-600 dark:text-pink-500">
+                    👉 At MAHSUA, we believe in one mission: Turning opportunities into reality — for businesses, communities, and individuals alike.
+                </p>
+            </div>
+        </section>
+
+        <!-- Our Divisions Section - Blue and green accents with subtle background. -->
+        <section id="products" class="py-16 md:py-24 bg-gray-100 dark:bg-gray-800 rounded-xl shadow-lg my-12 mx-4 sm:mx-8 md:mx-16">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-sky-400 dark:text-white mb-12">Our Divisions – Mahsua Products</h2>
+                <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12">
+                    At the core lies MAHSUA, the foundation from which our diverse initiatives grow. Each branch serves a unique purpose while working together to empower businesses and individuals globally.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Division 1: Education -->
+                    <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-md border-t-4 border-blue-500 transition transform hover:scale-105 duration-300 hover:shadow-xl">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400 mb-4 text-2xl">🎓</div>
+                        <h3 class="text-xl font-semibold text-sky-400 dark:text-white mb-2">Mahsua Education</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Your Gateway to Open Learning, Digital Skills & Future-Ready Knowledge</p>
+                        <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-2">
+                            <li>• Free and premium blogs, eBooks, and presentations</li>
+                            <li>• Career growth & upskilling resources</li>
+                            <li>• Mentorship and microlearning opportunities</li>
+                        </ul>
+                        <a href="https://education.mahsua.com" target="_blank" class="inline-block mt-4 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition duration-300">
+                            Learn More &rarr;
+                        </a>
+                    </div>
+                    <!-- Division 2: Games -->
+                    <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-md border-t-4 border-green-500 transition transform hover:scale-105 duration-300 hover:shadow-xl">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 mb-4 text-2xl">🎮</div>
+                        <h3 class="text-xl font-semibold text-sky-400 dark:text-white mb-2">Mahsua Games</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Accessible Cloud-Based Gaming for Everyone</p>
+                        <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-2">
+                            <li>• Play instantly on any device, no installations</li>
+                            <li>• Fun + learning games for kids, students & adults</li>
+                            <li>• Relaxation, focus, and entertainment combined</li>
+                        </ul>
+                        <a href="https://apps.mahsua.com" target="_blank" class="inline-block mt-4 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition duration-300">
+                            Learn More &rarr;
+                        </a>
+                    </div>
+                    <!-- Division 3: Market -->
+                    <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-md border-t-4 border-blue-500 transition transform hover:scale-105 duration-300 hover:shadow-xl">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400 mb-4 text-2xl">🛒</div>
+                        <h3 class="text-xl font-semibold text-sky-400 dark:text-white mb-2">Mahsua Market</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Your Local + Global Shopping Destination</p>
+                        <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-2">
+                            <li>• Affordable digital and physical products</li>
+                            <li>• Easy, secure shopping with a wide variety</li>
+                            <li>• Empowering small businesses and customers alike</li>
+                        </ul>
+                        <a href="https://shop.mahsua.com" target="_blank" class="inline-block mt-4 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition duration-300">
+                            Learn More &rarr;
+                        </a>
+                    </div>
+                    <!-- Division 4: Technology -->
+                    <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-md border-t-4 border-green-500 transition transform hover:scale-105 duration-300 hover:shadow-xl">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 mb-4 text-2xl">💻</div>
+                        <h3 class="text-xl font-semibold text-sky-400 dark:text-white mb-2">Mahsua Technology</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Innovative, Inclusive & Open-Source Tech Solutions</p>
+                        <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-2">
+                            <li>• Modern, mobile-friendly websites</li>
+                            <li>• Business tools: portals, booking systems, analytics</li>
+                            <li>• Services: local SEO, reputation management, online visibility</li>
+                            <li>• Scalable solutions for startups, SMEs & enterprises</li>
+                        </ul>
+                        <a href="https://technology.mahsua.com" target="_blank" class="inline-block mt-4 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition duration-300">
+                            Learn More &rarr;
+                        </a>
+                    </div>
+                    <!-- Division 5: Publication -->
+                    <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-md border-t-4 border-blue-500 transition transform hover:scale-105 duration-300 hover:shadow-xl">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400 mb-4 text-2xl">📚</div>
+                        <h3 class="text-xl font-semibold text-sky-400 dark:text-white mb-2">Mahsua Publication</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Independent Publishing, Knowledge Sharing & Creative Expression</p>
+                        <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-2">
+                            <li>• Digital books, research reports & printables</li>
+                            <li>• Global topics: sustainability, AI, career, mental health</li>
+                            <li>• Turning knowledge into action for students, professionals & lifelong learners</li>
+                        </ul>
+                        <a href="https://publication.mahsua.com" target="_blank" class="inline-block mt-4 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition duration-300">
+                            Learn More &rarr;
+                        </a>
+                    </div>
+                    <!-- Division 6: R&D -->
+                    <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-md border-t-4 border-green-500 transition transform hover:scale-105 duration-300 hover:shadow-xl">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 mb-4 text-2xl">🔬</div>
+                        <h3 class="text-xl font-semibold text-sky-400 dark:text-white mb-2">Mahsua Research & Development</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Purpose-Driven Innovation, Insight & Impact</p>
+                        <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-2">
+                            <li>• Research in AI, IoT, biology, healthcare & human rights</li>
+                            <li>• Building future-ready, sustainable solutions</li>
+                            <li>• Blending scientific inquiry with real-world application</li>
+                        </ul>
+                        <a href="https://rd.mahsua.com" target="_blank" class="inline-block mt-4 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition duration-300">
+                            Learn More &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose MAHSUA Section - Green and pink checkmarks. -->
+        <section id="why-choose" class="py-16 md:py-24 bg-white dark:bg-gray-900 rounded-xl shadow-lg my-12 mx-4 sm:mx-8 md:mx-16">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-sky-400 dark:text-white mb-12">Why Choose MAHSUA?</h2>
+                <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12">
+                    <span class="font-bold text-sky-400 dark:text-white">🌍 A Partner You Can Trust – Locally & Globally</span>
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="flex items-start bg-gray-50 dark:bg-gray-800 p-6 rounded-2xl shadow-sm hover:shadow-lg transition duration-300">
+                        <span class="text-green-500 text-2xl mr-4 mt-1">✅</span>
+                        <div>
+                            <h3 class="font-bold text-sky-400 dark:text-white mb-1">Women-led & Impact-driven</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Empowering communities through innovation.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start bg-gray-50 dark:bg-gray-800 p-6 rounded-2xl shadow-sm hover:shadow-lg transition duration-300">
+                        <span class="text-pink-600 text-2xl mr-4 mt-1">✅</span>
+                        <div>
+                            <h3 class="font-bold text-sky-400 dark:text-white mb-1">End-to-End Solutions</h3>
+                            <p class="text-gray-600 dark:text-gray-300">From digital growth to personal learning.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start bg-gray-50 dark:bg-gray-800 p-6 rounded-2xl shadow-sm hover:shadow-lg transition duration-300">
+                        <span class="text-green-500 text-2xl mr-4 mt-1">✅</span>
+                        <div>
+                            <h3 class="font-bold text-sky-400 dark:text-white mb-1">Affordable & Accessible</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Designed for startups, SMEs, and individuals.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start bg-gray-50 dark:bg-gray-800 p-6 rounded-2xl shadow-sm hover:shadow-lg transition duration-300">
+                        <span class="text-pink-600 text-2xl mr-4 mt-1">✅</span>
+                        <div>
+                            <h3 class="font-bold text-sky-400 dark:text-white mb-1">Global Vision, Local Impact</h3>
+                            <p class="text-gray-600 dark:text-gray-300">We bridge opportunities across borders.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start bg-gray-50 dark:bg-gray-800 p-6 rounded-2xl shadow-sm hover:shadow-lg transition duration-300">
+                        <span class="text-green-500 text-2xl mr-4 mt-1">✅</span>
+                        <div>
+                            <h3 class="font-bold text-sky-400 dark:text-white mb-1">Innovation with a Human Touch</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Not just services — real, lasting relationships.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section - Blue and pink accents. -->
+        <section id="testimonials" class="py-16 md:py-24 bg-gray-100 dark:bg-gray-800 rounded-xl shadow-lg my-12 mx-4 sm:mx-8 md:mx-16">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-sky-400 dark:text-white mb-12">What Our Clients Say</h2>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-md max-w-sm border-l-4 border-pink-600">
+                        <span class="text-pink-600 dark:text-pink-500 text-4xl mb-4">🗣️</span>
+                        <p class="text-gray-600 dark:text-gray-300 italic">
+                            “MAHSUA helped us take our small business online with ease. Their team really cares!”
+                        </p>
+                        <p class="mt-4 font-semibold text-right text-sky-400 dark:text-white">- Small Business Owner</p>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-md max-w-sm border-l-4 border-blue-600">
+                        <span class="text-blue-600 dark:text-blue-500 text-4xl mb-4">🗣️</span>
+                        <p class="text-gray-600 dark:text-gray-300 italic">
+                            “The learning resources at Mahsua Education gave me the confidence to upskill in my career.”
+                        </p>
+                        <p class="mt-4 font-semibold text-right text-sky-400 dark:text-white">- Student</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section - Green button. -->
+        <section id="contact" class="py-16 md:py-24 bg-white dark:bg-gray-900 rounded-xl shadow-lg my-12 mx-4 sm:mx-8 md:mx-16">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-sky-400 dark:text-white mb-12">Ready to grow your business or improve yourself?</h2>
+                <div class="flex flex-col md:flex-row justify-center items-stretch gap-8">
+                    <!-- Contact Information -->
+                    <div class="flex-1 bg-gray-50 dark:bg-gray-800 p-8 rounded-2xl shadow-md">
+                        <h3 class="text-xl font-bold text-sky-400 dark:text-white mb-4">Get in Touch</h3>
+                        <div class="space-y-4 text-gray-600 dark:text-gray-300">
+                            <div class="flex items-center">
+                                <span class="text-blue-600 dark:text-blue-500 mr-2 text-2xl">📞</span>
+                                <div>
+                                    <p class="font-semibold">Call Us</p>
+                                    <a href="tel:+919752107808" class="hover:underline text-blue-600 dark:text-blue-500">+91 9752107808</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-blue-600 dark:text-blue-500 mr-2 text-2xl">📱</span>
+                                <div>
+                                    <p class="font-semibold">WhatsApp</p>
+                                    <a href="https://wa.me/919752107808" class="hover:underline text-blue-600 dark:text-blue-500" target="_blank">919752107808</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-blue-600 dark:text-blue-500 mr-2 text-2xl">✉️</span>
+                                <div>
+                                    <p class="font-semibold">Email</p>
+                                    <a href="mailto:mahsuaindia@gmail.com" class="hover:underline text-blue-600 dark:text-blue-500">mahsuaindia@gmail.com</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div id="contact-form" class="flex-1 bg-gray-100 dark:bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700">
+                        <h3 class="text-2xl font-bold text-sky-400 dark:text-white mb-6 text-center">Send us a Message</h3>
+                        <!-- Form with an ID and no action, as the JS will handle the submission -->
+                        <form id="contactForm" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-pink-700 dark:text-gray-300">Your Name</label>
+                                <!-- Added 'required' attribute -->
+                                <input type="text" id="name" name="name" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2" required>
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-pink-700 dark:text-gray-300">Your Phone</label>
+                                <!-- Added 'required' attribute -->
+                                <input type="tel" id="phone" name="phone" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2" required>
+                            </div>
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-pink-700 dark:text-gray-300">Subject</label>
+                                <!-- Added 'required' attribute -->
+                                <select id="subject" name="subject" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="General Inquiry">General Inquiry</option>
+                                    <option value="Product Support">Product Support</option>
+                                    <option value="Partnership">Partnership</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-pink-700 dark:text-gray-300">Your Message</label>
+                                <!-- Added 'required' attribute -->
+                                <textarea id="message" name="message" rows="4" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:ring-blue-500 focus:border-blue-500 p-2" placeholder="Tell us how we can help you..." required></textarea>
+                            </div>
+                            <!-- Change button type to 'button' to prevent form submission -->
+                            <button id="send-whatsapp-btn" type="button" class="w-full inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-green-500 hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transform transition duration-300 hover:scale-105">
+                                Send WhatsApp Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section - A simple footer with social links and copyright information. -->
+    <footer class="bg-gray-800 text-gray-300 py-8 rounded-t-xl">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Nav links in footer -->
+            <div class="flex flex-wrap justify-center space-x-4 mb-4 text-sm font-semibold">
+                <a href="#hero" class="hover:text-white transition duration-300">Home</a>
+                <span class="text-gray-500">|</span>
+                <a href="#about" class="hover:text-white transition duration-300">About Us</a>
+                <span class="text-gray-500">|</span>
+                <a href="#products" class="hover:text-white transition duration-300">Products</a>
+                <span class="text-gray-500">|</span>
+                <a href="#" class="hover:text-white transition duration-300">Blog</a>
+                <span class="text-gray-500">|</span>
+                <a href="#contact" class="hover:text-white transition duration-300">Contact</a>
+            </div>
+
+            <!-- Social Media Icons (SVGs don't need dark mode classes if `fill` is `currentColor`) -->
+            <div class="flex justify-center space-x-4 mt-4 mb-4">
+                <a href="#" class="hover:text-white transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.042c-5.467 0-9.921 4.398-9.921 9.815 0 4.35 3.312 8.016 7.616 9.471.556.104.759-.24.759-.533 0-.263-.01-1.002-.016-1.968-3.226.702-3.906-1.554-3.906-1.554-.53-.198-1.29-1.396-1.074-1.49.824-.059 1.402.766 1.402.766.726 1.25 1.905.888 2.37.679.073-.526.284-.888.517-1.09-1.815-.205-3.725-1.079-3.725-4.041 0-.895.318-1.63.84-2.204-.085-.204-.365-1.04.081-2.178 0 0 .685-.22 2.251.846a8.504 8.504 0 014.628-.013c1.564-1.066 2.25-1.125 2.25-1.125.446 1.138.166 1.974.08 2.178.522.574.84 1.309.84 2.204 0 2.969-1.91 3.834-3.731 4.035.292.25.556.746.556 1.498 0 1.08.001 1.948.001 2.213 0 .295.202.64.767.534C19.689 20.016 23 16.35 23 12.042 23 6.485 18.515 2 13.003 2z"/>
+                    </svg>
+                </a>
+                <a href="#" class="hover:text-white transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.763s.784-1.763 1.75-1.763 1.75.79 1.75 1.763-.784 1.763-1.75 1.763zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+                <a href="#" class="hover:text-white transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M22.28 7.39a8.9 8.9 0 01-2.58.74 4.54 4.54 0 002.01-2.47 9.07 9.07 0 01-2.85 1.15A4.52 4.52 0 0015.65 6c-2.5 0-4.54 2.04-4.54 4.54 0 .35.04.7.12 1.04A12.87 12.87 0 013.27 6.1a4.54 4.54 0 001.4 6.06A4.54 4.54 0 013 11.2v.06c0 2.23 1.59 4.09 3.69 4.5A4.54 4.54 0 015 16.03a4.54 4.54 0 01-1.32-.12c.59 1.83 2.3 3.16 4.34 3.2c-1.57 1.23-3.55 1.96-5.71 1.96a8.99 8.99 0 01-1.07-.06A12.87 12.87 0 0012 20.51c7.26 0 11.23-6.02 11.23-11.23 0-.17 0-.34-.01-.5a8.04 8.04 0 002.07-2.19z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <p class="text-xs">&copy; 2025 MAHSUA India. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+
+        // Check for user's preferred theme from localStorage or system
+        const userTheme = localStorage.getItem('theme');
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+        // Apply initial theme
+        if (userTheme === 'dark' || (userTheme === null && systemTheme === 'dark')) {
+            html.classList.add('dark');
+            darkIcon.classList.remove('hidden');
+            lightIcon.classList.add('hidden');
+        } else {
+            html.classList.add('light');
+            lightIcon.classList.remove('hidden');
+            darkIcon.classList.add('hidden');
+        }
+
+        // Event listener for theme toggle
+        themeToggleBtn.addEventListener('click', () => {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                localStorage.setItem('theme', 'light');
+                lightIcon.classList.remove('hidden');
+                darkIcon.classList.add('hidden');
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            }
+        });
+
+        // Event listener for mobile menu
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Get the WhatsApp button and form itself
+        const sendWhatsappBtn = document.getElementById('send-whatsapp-btn');
+        const contactForm = document.getElementById('contactForm');
+
+        // Add an event listener to the WhatsApp button
+        sendWhatsappBtn.addEventListener('click', () => {
+            // Check if the form is valid using the browser's built-in validation
+            if (contactForm.checkValidity()) {
+                // Get the values from the form inputs
+                const nameInput = document.getElementById('name');
+                const phoneInput = document.getElementById('phone');
+                const subjectInput = document.getElementById('subject');
+                const messageInput = document.getElementById('message');
+
+                const name = nameInput.value;
+                const phone = phoneInput.value;
+                const subject = subjectInput.value;
+                const message = messageInput.value;
+                const whatsappNumber = '919752107808'; // Hardcoded WhatsApp number
+
+                // Construct the message to send via WhatsApp
+                const whatsappMessage = `Hello MAHSUA India,
+My name is ${name}.
+My phone number is ${phone}.
+Subject: ${subject}
+Message: ${message}`;
+                
+                // Encode the message for a URL
+                const encodedMessage = encodeURIComponent(whatsappMessage);
+                
+                // Create the full WhatsApp API URL
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+                
+                // Open the URL in a new window/tab
+                window.open(whatsappUrl, '_blank');
+            } else {
+                // If the form is not valid, the browser will display the default validation messages.
+                // We can add a custom message here if we want to, but it's not needed
+                // because the 'required' attribute handles it.
+                contactForm.reportValidity();
+            }
+        });
+    </script>
+</body>
+</html>
