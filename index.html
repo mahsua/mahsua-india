@@ -4,80 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MAHSUA India - Home</title>
-    <!-- Load Tailwind CSS from CDN for styling -->
+    <!-- 
+      1. This script is required for Tailwind CSS to work with CDN.
+      It must be placed here before any other stylesheets that use Tailwind classes. 
+    -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Use the Inter font from Google Fonts -->
+    
+    <!-- 
+      2. Link to your custom CSS file. 
+      Place this after the Tailwind script to allow your custom styles to override Tailwind's defaults.
+    -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Link to Google Fonts for Inter font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* Base styles */
-        body {
-            font-family: 'Inter', sans-serif;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        
-        /* 1. Added CSS rule for h2 to center align text */
-        h2 { 
-            text-align: center;
-        }
-
-        /* Light mode styles */
-        html.light {
-            background-color: #f0f4f8; /* A very light, cool gray */
-            color: #333; /* Darker text for readability */
-        }
-        
-        .light .bg-white {
-            background-color: white;
-        }
-        .light .bg-gray-50 {
-            background-color: #f9fafb;
-        }
-        .light .bg-gray-100 {
-            background-color: #f3f4f6;
-        }
-        .light .text-gray-800 {
-            color: #1f2937;
-        }
-        .light .text-gray-600 {
-            color: #4b5563;
-        }
-        .light .border-gray-300 {
-            border-color: #d1d5db;
-        }
-
-        /* Dark mode styles with improved contrast */
-        html.dark {
-            background-color: #121212; /* A deeper, but not pure black, background */
-            color: #e0e0e0; /* A very light gray for general text */
-        }
-
-        .dark .bg-white {
-            background-color: #1e1e1e; /* Card and container background */
-        }
-        .dark .bg-gray-50 {
-            background-color: #1e1e1e; /* Another container color */
-        }
-        .dark .bg-gray-100 {
-            background-color: #1e1e1e;
-        }
-        .dark .text-gray-800 {
-            color: #e0e0e0; /* Main headings and important text */
-        }
-        .dark .text-gray-600 {
-            color: #a0a0a0; /* Sub-headings and body text */
-        }
-        .dark .border-gray-300 {
-            border-color: #444; /* Borders */
-        }
-        .dark .bg-gray-800 {
-            background-color: #1e1e1e; /* Footer background */
-        }
-        .dark .bg-gray-900 {
-            background-color: #121212; /* Navbar background */
-        }
-    </style>
 </head>
 <body class="antialiased">
 
@@ -303,6 +245,13 @@
                             <p class="text-gray-600 dark:text-gray-300">Not just services — real, lasting relationships.</p>
                         </div>
                     </div>
+                    <div class="flex items-start bg-gray-50 dark:bg-gray-800 p-6 rounded-2xl shadow-sm hover:shadow-lg transition duration-300">
+                        <span class="text-green-500 text-2xl mr-4 mt-1">✅</span>
+                        <div>
+                            <h3 class="font-bold text-sky-400 dark:text-white mb-1">Purpose-Driven Growth</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Achieving your goals with a focus on shared values.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -446,93 +395,7 @@
         </div>
     </footer>
     
-    <script>
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const html = document.documentElement;
-        const lightIcon = document.getElementById('theme-toggle-light-icon');
-        const darkIcon = document.getElementById('theme-toggle-dark-icon');
-
-        // Check for user's preferred theme from localStorage or system
-        const userTheme = localStorage.getItem('theme');
-        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-
-        // Apply initial theme
-        if (userTheme === 'dark' || (userTheme === null && systemTheme === 'dark')) {
-            html.classList.add('dark');
-            darkIcon.classList.remove('hidden');
-            lightIcon.classList.add('hidden');
-        } else {
-            html.classList.add('light');
-            lightIcon.classList.remove('hidden');
-            darkIcon.classList.add('hidden');
-        }
-
-        // Event listener for theme toggle
-        themeToggleBtn.addEventListener('click', () => {
-            if (html.classList.contains('dark')) {
-                html.classList.remove('dark');
-                html.classList.add('light');
-                localStorage.setItem('theme', 'light');
-                lightIcon.classList.remove('hidden');
-                darkIcon.classList.add('hidden');
-            } else {
-                html.classList.remove('light');
-                html.classList.add('dark');
-                localStorage.setItem('theme', 'dark');
-                darkIcon.classList.remove('hidden');
-                lightIcon.classList.add('hidden');
-            }
-        });
-
-        // Event listener for mobile menu
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        // Get the WhatsApp button and form itself
-        const sendWhatsappBtn = document.getElementById('send-whatsapp-btn');
-        const contactForm = document.getElementById('contactForm');
-
-        // Add an event listener to the WhatsApp button
-        sendWhatsappBtn.addEventListener('click', () => {
-            // Check if the form is valid using the browser's built-in validation
-            if (contactForm.checkValidity()) {
-                // Get the values from the form inputs
-                const nameInput = document.getElementById('name');
-                const phoneInput = document.getElementById('phone');
-                const subjectInput = document.getElementById('subject');
-                const messageInput = document.getElementById('message');
-
-                const name = nameInput.value;
-                const phone = phoneInput.value;
-                const subject = subjectInput.value;
-                const message = messageInput.value;
-                const whatsappNumber = '919752107808'; // Hardcoded WhatsApp number
-
-                // Construct the message to send via WhatsApp
-                const whatsappMessage = `Hello MAHSUA India,
-My name is ${name}.
-My phone number is ${phone}.
-Subject: ${subject}
-Message: ${message}`;
-                
-                // Encode the message for a URL
-                const encodedMessage = encodeURIComponent(whatsappMessage);
-                
-                // Create the full WhatsApp API URL
-                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-                
-                // Open the URL in a new window/tab
-                window.open(whatsappUrl, '_blank');
-            } else {
-                // If the form is not valid, the browser will display the default validation messages.
-                // We can add a custom message here if we want to, but it's not needed
-                // because the 'required' attribute handles it.
-                contactForm.reportValidity();
-            }
-        });
-    </script>
+    <!-- Link to the external JavaScript file -->
+    <script src="js/script.js"></script>
 </body>
 </html>
