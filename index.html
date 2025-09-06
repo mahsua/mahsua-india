@@ -85,13 +85,70 @@
         background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
       }
-    .logo-img {
-        height: 40px; /* adjust size as needed */
-    }
+      .logo-img {
+          height: 40px; /* adjust size as needed */
+      }
+
+      /* Hide default system cursor */
+      body, a, button, input, textarea {
+      cursor: none !important;
+      }
+
+      /* Inner dot (precise point) */
+      #cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      background: #ec4899; /* pink */
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 10000;
+      }
+
+      /* Outer outline (smooth follow) */
+      #cursor-outline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 30px;
+      height: 30px;
+      border: 2px solid #92ec48;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s ease, height 0.2s ease, border-color 0.3s ease, background 0.3s ease;
+      z-index: 9999;
+      }
+
+      /* Click expand */
+      #cursor-outline.click {
+      width: 50px;
+      height: 50px;
+      border-color: rgba(236, 72, 153, 0.6);
+      }
+
+      /* Hover effect */
+      #cursor-outline.hover {
+      border-color: #3b82f6; /* blue */
+      background: rgba(59, 130, 246, 0.15);
+      }
+
     </style>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class'
+      }
+    </script>
+    <script src="script.js" defer></script>
 </head>
 <body class="bg-gray-50 dark:bg-gray-950 antialiased text-gray-800 dark:text-gray-200 transition-colors duration-300">
-
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
     <!-- Header Section - A simple, clean navigation bar. -->
     <header class="bg-white dark:bg-gray-900 shadow-sm sticky top-0 z-50">
         <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center max-w-7xl">
@@ -106,6 +163,19 @@
                 <a href="#products" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200">Products</a>
                 <a href="#offices" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200">Our Offices</a>
                 <a href="#contact" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200">Contact</a>
+                
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="ml-4 text-gray-600 dark:text-gray-300 focus:outline-none">
+                <!-- Sun icon (for light mode) -->
+                <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 3v1m0 16v1m8.66-12.34l-.71.71M4.05 19.95l-.71-.71M21 12h1M2 12H1m16.95 7.95l-.71-.71M4.05 4.05l-.71.71M12 7a5 5 0 000 10 5 5 0 000-10z"/>
+                </svg>
+                <!-- Moon icon (for dark mode) -->
+                <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                </svg>
+                </button>
             </div>
 
             <!-- Mobile Menu Button -->
@@ -483,8 +553,7 @@
                 <a href="#" class="hover:underline">Terms</a>
             </div>
         </div>
-    </footer>
-    
+    </footer>    
     <!-- Link to the external JavaScript file -->
     <script>
         // Mobile menu toggle functionality
@@ -537,6 +606,73 @@
         document.querySelectorAll('.animate-on-scroll').forEach(element => {
             observer.observe(element);
         });
+
+        // --- Dual Cursor Effect with Smooth Lag ---
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorOutline = document.getElementById('cursor-outline');
+
+        let mouseX = 0, mouseY = 0;
+        let outlineX = 0, outlineY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+        });
+
+        // Animate outline with smooth delay
+        function animateOutline() {
+            outlineX += (mouseX - outlineX) * 0.15; // adjust 0.15 → higher = faster catch-up
+            outlineY += (mouseY - outlineY) * 0.15;
+            cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px)`;
+            requestAnimationFrame(animateOutline);
+        }
+        animateOutline();
+
+        // Click expand
+        document.addEventListener('mousedown', () => cursorOutline.classList.add('click'));
+        document.addEventListener('mouseup', () => cursorOutline.classList.remove('click'));
+
+        // Hover links/buttons
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => cursorOutline.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hover'));
+        });
+
+        // --- Theme Toggle ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const html = document.documentElement;
+
+        // Load saved theme or system preference
+        if (localStorage.getItem('theme') === 'dark' || 
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        html.classList.add('dark');
+        moonIcon.classList.add('hidden');
+        sunIcon.classList.remove('hidden');
+        } else {
+        html.classList.remove('dark');
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+        }
+
+        // Toggle on button click
+        themeToggle.addEventListener('click', () => {
+        if (html.classList.contains('dark')) {
+            html.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+        } else {
+            html.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            moonIcon.classList.add('hidden');
+            sunIcon.classList.remove('hidden');
+        }
+        });
+
+
     </script>
 </body>
 </html>

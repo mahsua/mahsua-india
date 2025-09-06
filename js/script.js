@@ -1,59 +1,55 @@
 /*
  * MAHSUA India - Script File
- *
- * This file contains all the JavaScript functionality for the website,
- * including the theme toggle, mobile menu toggle, and the WhatsApp
- * form submission handler.
- *
+ * Centralized JS for the website
+ * Handles: mobile menu, contact form (WhatsApp), scroll animations
  */
 
-// Get references to all the elements we need to work with
+// Elements
 const mobileMenuButton = document.getElementById('mobile-menu-button');
 const mobileMenu = document.getElementById('mobile-menu');
-const html = document.documentElement;
-const sendWhatsappBtn = document.getElementById('send-whatsapp-btn');
 const contactForm = document.getElementById('contactForm');
 
-// Event listener for the mobile menu button
-mobileMenuButton.addEventListener('click', () => {
-    // Toggle the 'hidden' class to show/hide the mobile menu
-    mobileMenu.classList.toggle('hidden');
-});
+// --- Mobile menu toggle ---
+if (mobileMenuButton && mobileMenu) {
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+}
 
-// Add an event listener to the WhatsApp button
-sendWhatsappBtn.addEventListener('click', () => {
-    // Check if the form is valid using the browser's built-in validation
-    if (contactForm.checkValidity()) {
-        // Get the values from the form inputs
-        const nameInput = document.getElementById('name');
-        const phoneInput = document.getElementById('phone');
-        const subjectInput = document.getElementById('subject');
-        const messageInput = document.getElementById('message');
+// --- Contact Form -> WhatsApp ---
+if (contactForm) {
+    contactForm.addEventListener('submit', (event) => {
+        event.preventDefault();
 
-        const name = nameInput.value;
-        const phone = phoneInput.value;
-        const subject = subjectInput.value;
-        const message = messageInput.value;
-        const whatsappNumber = '919752107808'; // Hardcoded WhatsApp number
+        const fullName = document.getElementById('fullName').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
 
-        // Construct the message to send via WhatsApp
-        const whatsappMessage = `Hello MAHSUA India,
-My name is ${name}.
-My phone number is ${phone}.
-Subject: ${subject}
-Message: ${message}`;
-        
-        // Encode the message for a URL
-        const encodedMessage = encodeURIComponent(whatsappMessage);
-        
-        // Create the full WhatsApp API URL
-        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-        
-        // Open the URL in a new window/tab
-        window.open(whatsappUrl, '_blank');
-    } else {
-        // If the form is not valid, the browser will display the default validation messages.
-        // The reportValidity() method can be used to explicitly trigger this.
-        contactForm.reportValidity();
-    }
+        if (fullName && email && phone && subject && message) {
+            const whatsappMessage = `Hello MAHSUA Team,\n\nI am ${fullName} (${email}), my phone number is ${phone}. My query is regarding: ${subject}.\n\nMessage: ${message}`;
+
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappUrl = `https://wa.me/919752107808?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank');
+        } else {
+            contactForm.reportValidity();
+        }
+    });
+}
+
+// --- Scroll Animations ---
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.animate-on-scroll').forEach(element => {
+    observer.observe(element);
 });
