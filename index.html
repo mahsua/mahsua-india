@@ -62,15 +62,23 @@
           transform: translateY(0);
       }
 
-      /* Full-page section styling */
+      /* Full-page section styling for sections OTHER than the hero */
       .full-page-section {
-        min-height: calc(100vh - 80px); /* Adjust for header height */
         display: flex;
         align-items: center;
         justify-content: center;
         flex-direction: column;
-        padding-top: 2rem;
-        padding-bottom: 2rem;
+        padding-top: 6rem; /* Added padding for spacing */
+        padding-bottom: 6rem; /* Added padding for spacing */
+      }
+      
+      /* NEW class specifically for the Hero section to make it full height */
+      .hero-full-screen {
+        min-height: calc(100vh - 80px); /* 80px is an approximation for your header height */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
       }
       /* Custom styling for the Contact section background */
       .contact-bg {
@@ -98,18 +106,6 @@
                 <a href="#products" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200">Products</a>
                 <a href="#offices" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200">Our Offices</a>
                 <a href="#contact" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200">Contact</a>
-                
-                <!-- Dark Mode Toggle Button -->
-                <button id="theme-toggle" class="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition duration-300 focus:outline-none">
-                    <!-- Sun icon for light mode -->
-                    <svg id="theme-toggle-light-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.356 2.644a1 1 0 00-1.414 0l-.707.707a1 1 0 001.414 1.414l.707-.707a1 1 0 000-1.414zm-8.712 0a1 1 0 010 1.414l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 0zM10 5a5 5 0 100 10 5 5 0 000-10zm0 11a1 1 0 100-2 1 1 0 000 2zm7.07-5.657a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707a1 1 0 000-1.414zM3.657 14.356a1 1 0 011.414 0l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414zM2 10a1 1 0 011-1h1a1 1 0 110 2H3a1 1 0 01-1-1zm15 0a1 1 0 011-1h1a1 1 0 110 2h-1a1 1 0 01-1-1zm-9.356 4.356a1 1 0 000 1.414l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 0zM14.356 3.644a1 1 0 010 1.414l.707.707a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 010-1.414z"/>
-                    </svg>
-                    <!-- Moon icon for dark mode -->
-                    <svg id="theme-toggle-dark-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
-                    </svg>
-                </button>
             </div>
 
             <!-- Mobile Menu Button -->
@@ -131,7 +127,8 @@
 
     <main>
         <!-- Page 1: Hero Section -->
-        <section id="hero" class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center full-page-section">
+        <!-- APPLIED the new hero-full-screen class and REMOVED full-page-section -->
+        <section id="hero" class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center hero-full-screen">
             <h1 class="text-4xl md:text-5xl font-extrabold leading-tight tracking-tight text-gray-800 dark:text-gray-100 mb-4 animate-on-scroll">
                 <span class="text-black dark:text-white">Organizing the world’s</span>
                 <span class="text-pink-500">information</span>
@@ -490,33 +487,6 @@
     
     <!-- Link to the external JavaScript file -->
     <script>
-        // Check for saved user preference for dark mode
-        const storedTheme = localStorage.getItem('theme');
-        if (storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-            document.getElementById('theme-toggle-light-icon').classList.remove('hidden'); // Show sun icon
-            document.getElementById('theme-toggle-dark-icon').classList.add('hidden'); // Hide moon icon
-        } else {
-            document.documentElement.classList.remove('dark');
-            document.getElementById('theme-toggle-light-icon').classList.add('hidden'); // Hide sun icon
-            document.getElementById('theme-toggle-dark-icon').classList.remove('hidden'); // Show moon icon
-        }
-    
-        // Add event listener to the theme toggle button
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        themeToggleBtn.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
-            if (document.documentElement.classList.contains('dark')) {
-                localStorage.setItem('theme', 'dark');
-                document.getElementById('theme-toggle-light-icon').classList.remove('hidden'); // Show sun icon
-                document.getElementById('theme-toggle-dark-icon').classList.add('hidden'); // Hide moon icon
-            } else {
-                localStorage.setItem('theme', 'light');
-                document.getElementById('theme-toggle-light-icon').classList.add('hidden'); // Hide sun icon
-                document.getElementById('theme-toggle-dark-icon').classList.remove('hidden'); // Show moon icon
-            }
-        });
-        
         // Mobile menu toggle functionality
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');

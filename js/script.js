@@ -10,49 +10,9 @@
 // Get references to all the elements we need to work with
 const mobileMenuButton = document.getElementById('mobile-menu-button');
 const mobileMenu = document.getElementById('mobile-menu');
-const themeToggleBtn = document.getElementById('theme-toggle');
 const html = document.documentElement;
-const lightIcon = document.getElementById('theme-toggle-light-icon');
-const darkIcon = document.getElementById('theme-toggle-dark-icon');
 const sendWhatsappBtn = document.getElementById('send-whatsapp-btn');
 const contactForm = document.getElementById('contactForm');
-
-// Check for user's preferred theme from localStorage or system
-const userTheme = localStorage.getItem('theme');
-const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-
-// Apply the initial theme based on the user's preference or system settings
-if (userTheme === 'dark' || (userTheme === null && systemTheme === 'dark')) {
-    html.classList.add('dark');
-    darkIcon.classList.remove('hidden');
-    lightIcon.classList.add('hidden');
-} else {
-    html.classList.add('light');
-    lightIcon.classList.remove('hidden');
-    darkIcon.classList.add('hidden');
-}
-
-// Event listener for theme toggle button
-themeToggleBtn.addEventListener('click', () => {
-    // Check if the HTML element has the 'dark' class
-    if (html.classList.contains('dark')) {
-        // If it's dark, switch to light mode
-        html.classList.remove('dark');
-        html.classList.add('light');
-        localStorage.setItem('theme', 'light');
-        // Toggle the visibility of the icons
-        lightIcon.classList.remove('hidden');
-        darkIcon.classList.add('hidden');
-    } else {
-        // If it's light, switch to dark mode
-        html.classList.remove('light');
-        html.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
-        // Toggle the visibility of the icons
-        darkIcon.classList.remove('hidden');
-        lightIcon.classList.add('hidden');
-    }
-});
 
 // Event listener for the mobile menu button
 mobileMenuButton.addEventListener('click', () => {
