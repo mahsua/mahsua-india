@@ -428,8 +428,6 @@
         .delay-2 { animation-delay: 0.16s; opacity: 0; animation-fill-mode: forwards; }
         .delay-3 { animation-delay: 0.24s; opacity: 0; animation-fill-mode: forwards; }
         .delay-4 { animation-delay: 0.32s; opacity: 0; animation-fill-mode: forwards; }
-
-        /* Toast */
         .message-toast {
             position: fixed;
             top: 90px;
@@ -470,7 +468,10 @@
             }
             .nav-links.show { display: flex; }
             .container { padding: 0 20px; }
-            .hero-section { padding: 2rem 0; min-height: auto; }
+            
+            /* FIXED: Removed 'min-height: auto' here so it inherits calc(100vh - 80px) and acts like a full page on mobile */
+            .hero-section { padding: 2rem 0; min-height: calc(100vh - 80px); } 
+            
             .section-title { font-size: 1.6rem; }
             .message-toast { white-space: normal; max-width: 85%; text-align: center; }
         }
@@ -510,7 +511,7 @@
         <!-- Hero Section -->
         <section id="hero" class="hero-section">
             <div class="container px-4 sm:px-6">
-                <!-- Removed fixed 3rem inline style, forced <br> tags, and global gradient class. Added responsive Tailwind typography -->
+                <!-- Using slightly scaled responsive text sizes to ensure it fits beautifully on smaller screens -->
                 <h1 class="animate-rise delay-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-snug tracking-tight" style="color: var(--text-primary);">
                     Organizing the world’s 
                     <span style="background: linear-gradient(135deg, #ec489a, #3b82f6); -webkit-background-clip: text; background-clip: text; color: transparent;">information</span>
