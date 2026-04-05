@@ -1,691 +1,783 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google Ads -->
+    <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9351361840615541" crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-9351361840615541">
     <!-- Google tag (gtag.js) -->
-     <meta name="google-site-verification" content="Wegb5F9vi3WE2Lj7NdWWL4r1lxR2OLDY-zVhkRM6UDA" />
+    <meta name="google-site-verification" content="Wegb5F9vi3WE2Lj7NdWWL4r1lxR2OLDY-zVhkRM6UDA" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KPZV4E8XEY"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-
         gtag('config', 'G-KPZV4E8XEY');
     </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAHSUA | mahsua.com</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MAHSUA | Organizing the world's information</title>
     <link rel="icon" href="./favicon.png" type="image/svg+xml">
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Link to Google Fonts for Inter font -->
+    <!-- Google Fonts: Outfit + Cinzel -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Cinzel:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Added Tailwind CSS to fix layout classes (padding, grids, flexbox) -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
-      /* Custom styles for a cleaner look and feel */
-      body {
-          font-family: 'Inter', sans-serif;
-      }
-      .antialiased {
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-      }
-      .text-shadow-lg {
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-      }
-      /* Custom scrollbar for a polished look */
-      ::-webkit-scrollbar {
-          width: 8px;
-          height: 8px;
-      }
-      ::-webkit-scrollbar-track {
-          background: #f1f1f1;
-          border-radius: 10px;
-      }
-      ::-webkit-scrollbar-thumb {
-          background: #c3c3c3;
-          border-radius: 10px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-          background: #a8a8a8;
-      }
-      .dark ::-webkit-scrollbar-track {
-          background: #1f2937;
-      }
-      .dark ::-webkit-scrollbar-thumb {
-          background: #4b5563;
-      }
-      .dark ::-webkit-scrollbar-thumb:hover {
-          background: #6b7280;
-      }
+        /* ---------- MAHSUA GLASS MORPHISM DESIGN SYSTEM ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-      /* Custom animations */
-      .animate-on-scroll {
-          opacity: 0;
-          transform: translateY(20px);
-          transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-      }
+        :root {
+            /* Light Mode */
+            --bg-gradient-start: #ffe6f0;
+            --bg-gradient-middle: #e0f3ff;
+            --bg-gradient-end: #e6ffe6;
+            --container-bg: rgba(255, 255, 255, 0.92);
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --glass-border: rgba(236, 72, 153, 0.25);
+            --text-primary: #1a202c;
+            --text-secondary: #2d3748;
+            --text-muted: #4a5568;
+            --accent-pink: #ec489a;
+            --accent-blue: #3b82f6;
+            --accent-green: #22c55e;
+            --shadow-sm: 0 20px 35px -12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 25px 40px -12px rgba(0,0,0,0.15);
+            --message-box-bg: #ffffff;
+            --message-box-text: #1f2937;
+        }
 
-      .animate-on-scroll.is-visible {
-          opacity: 1;
-          transform: translateY(0);
-      }
+        [data-mode="dark"] {
+            --bg-gradient-start: #1a1a2e;
+            --bg-gradient-middle: #16213e;
+            --bg-gradient-end: #0f3460;
+            --container-bg: rgba(30, 41, 59, 0.92);
+            --card-bg: rgba(30, 41, 59, 0.94);
+            --glass-border: rgba(236, 72, 153, 0.35);
+            --text-primary: #e2e8f0;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-pink: #f472b6;
+            --accent-blue: #60a5fa;
+            --accent-green: #4ade80;
+            --shadow-sm: 0 20px 35px -12px rgba(0,0,0,0.4);
+            --shadow-lg: 0 25px 40px -12px rgba(0,0,0,0.5);
+            --message-box-bg: #1e293b;
+            --message-box-text: #e2e8f0;
+        }
 
-      /* Full-page section styling for sections OTHER than the hero */
-      .full-page-section {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        padding-top: 6rem; /* Added padding for spacing */
-        padding-bottom: 6rem; /* Added padding for spacing */
-      }
-      
-      /* NEW class specifically for the Hero section to make it full height */
-      .hero-full-screen {
-        min-height: calc(100vh - 80px); /* 80px is an approximation for your header height */
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-      }
-      /* Custom styling for the Contact section background */
-      .contact-bg {
-        background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-      }
-      .logo-img {
-          height: 40px; /* adjust size as needed */
-      }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-middle), var(--bg-gradient-end));
+            color: var(--text-secondary);
+            transition: background 0.3s ease, color 0.2s ease;
+            overflow-x: hidden;
+            cursor: none;
+        }
 
-      /* Hide default system cursor */
-      body, a, button, input, textarea {
-      cursor: none !important;
-      }
+        /* Glass Grid Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: 
+                linear-gradient(rgba(236, 72, 153, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+                radial-gradient(circle at top left, rgba(236, 72, 153, 0.1), transparent 45%),
+                radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.08), transparent 40%);
+            background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+            z-index: 0;
+        }
 
-      /* Inner dot (precise point) */
-      #cursor-dot {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 12px;
-      height: 12px;
-      background: #ec4899; /* pink */
-      border-radius: 50%;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: 10000;
-      }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
 
-      /* Outer outline (smooth follow) */
-      #cursor-outline {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 30px;
-      height: 30px;
-      border: 2px solid #92ec48;
-      border-radius: 50%;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      transition: width 0.2s ease, height 0.2s ease, border-color 0.3s ease, background 0.3s ease;
-      z-index: 9999;
-      }
+        /* Scroll Progress */
+        #scrollProgressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #ec489a, #3b82f6, #22c55e);
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
 
-      /* Click expand */
-      #cursor-outline.click {
-      width: 50px;
-      height: 50px;
-      border-color: rgba(236, 72, 153, 0.6);
-      }
+        /* Header */
+        header {
+            background: var(--container-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
 
-      /* Hover effect */
-      #cursor-outline.hover {
-      border-color: #3b82f6; /* blue */
-      background: rgba(59, 130, 246, 0.15);
-      }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
 
+        .logo-img {
+            height: 48px;
+            width: auto;
+            transition: transform 0.2s;
+        }
+        .logo-img:hover { transform: scale(1.02); }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: #ec489a; }
+
+        .theme-toggle {
+            background: rgba(236, 72, 153, 0.15);
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: 0.2s;
+            font-family: 'Outfit', sans-serif;
+        }
+        .theme-toggle:hover {
+            background: rgba(236, 72, 153, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* Gradient Headings */
+        .gradient-heading {
+            background: linear-gradient(135deg, #ec489a, #3b82f6, #22c55e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ec489a, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(236, 72, 153, 0.5);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #ec489a, #3b82f6);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #3b82f6;
+            color: #3b82f6;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background: #3b82f6;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .product-card:hover img { transform: scale(1.02); }
+        .product-card-content {
+            padding: 1.5rem;
+            position: relative;
+        }
+        .product-card-content h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        .product-link {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            color: #ec489a;
+            font-size: 1.2rem;
+            transition: 0.2s;
+        }
+        .product-link:hover {
+            transform: translateX(4px);
+            color: #3b82f6;
+        }
+
+        /* Feature List (Why Choose) */
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 1.2rem;
+        }
+        .feature-icon {
+            font-size: 1.8rem;
+            min-width: 48px;
+            color: var(--accent-pink);
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        /* Offices */
+        .offices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .office-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .office-card-content {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        /* Contact Form */
+        .contact-form-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border-radius: 32px;
+            padding: 2rem;
+            border: 1px solid var(--glass-border);
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            transition: all 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ec489a;
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 4rem;
+            background: var(--container-bg);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        /* Custom Cursor */
+        #cursor-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #ec489a;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 10000;
+        }
+        #cursor-outline {
+            position: fixed;
+            width: 32px;
+            height: 32px;
+            border: 2px solid #3b82f6;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, border-color 0.2s;
+            z-index: 9999;
+        }
+        #cursor-outline.click { width: 48px; height: 48px; border-color: #ec489a; }
+        #cursor-outline.hover { border-color: #22c55e; background: rgba(34, 197, 94, 0.1); }
+
+        /* Animations */
+        @keyframes riseIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-rise {
+            animation: riseIn 0.6s ease-out forwards;
+        }
+        .delay-1 { animation-delay: 0.08s; opacity: 0; animation-fill-mode: forwards; }
+        .delay-2 { animation-delay: 0.16s; opacity: 0; animation-fill-mode: forwards; }
+        .delay-3 { animation-delay: 0.24s; opacity: 0; animation-fill-mode: forwards; }
+        .delay-4 { animation-delay: 0.32s; opacity: 0; animation-fill-mode: forwards; }
+
+        /* Toast */
+        .message-toast {
+            position: fixed;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.95);
+            background: var(--message-box-bg);
+            backdrop-filter: blur(16px);
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            color: var(--message-box-text);
+            font-weight: 500;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.2s;
+            pointer-events: none;
+            border: 1px solid var(--glass-border);
+            white-space: nowrap;
+        }
+        .message-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        /* Responsive */
+        @media (max-width: 780px) {
+            .hamburger { display: block; }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                background: var(--container-bg);
+                backdrop-filter: blur(28px);
+                padding: 1.5rem;
+                border-radius: 28px;
+                margin-top: 1rem;
+                gap: 1rem;
+                text-align: center;
+            }
+            .nav-links.show { display: flex; }
+            .container { padding: 0 20px; }
+            .hero-section { padding: 2rem 0; min-height: auto; }
+            .section-title { font-size: 1.6rem; }
+            .message-toast { white-space: normal; max-width: 85%; text-align: center; }
+        }
+        @media (max-width: 640px) {
+            .products-grid, .feature-list, .testimonials-grid, .offices-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
-    <!-- Tailwind CSS CDN for styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class'
-      }
-    </script>
-    <script src="script.js" defer></script>
 </head>
-<body class="bg-gray-50 dark:bg-gray-950 antialiased text-gray-800 dark:text-gray-200 transition-colors duration-300">
+<body data-mode="dark">
+    <div id="scrollProgressBar"></div>
     <div id="cursor-dot"></div>
     <div id="cursor-outline"></div>
-    <!-- Header Section - A simple, clean navigation bar. -->
-    <header class="bg-white dark:bg-gray-900 shadow-sm sticky top-0 z-50">
-        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center max-w-7xl">
+    <div id="toastMessage" class="message-toast"></div>
 
-            <div class="logo-section">
-                <img src="./assets/mahusa logo.png" alt="Mahsua Logo" class="logo-img" />
-            </div>
-
-            <!-- Desktop Navigation Links -->
-            <div class="hidden md:flex space-x-6 items-center text-sm font-medium">
-                <a href="#about" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200">About</a>
-                <a href="#products" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200">Products</a>
-                <a href="#offices" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200">Our Offices</a>
-                <a href="#contact" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200">Contact</a>
-                
-                <!-- Theme Toggle Button -->
-                <button id="theme-toggle" class="ml-4 text-gray-600 dark:text-gray-300 focus:outline-none">
-                <!-- Sun icon (for light mode) -->
-                <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M12 3v1m0 16v1m8.66-12.34l-.71.71M4.05 19.95l-.71-.71M21 12h1M2 12H1m16.95 7.95l-.71-.71M4.05 4.05l-.71.71M12 7a5 5 0 000 10 5 5 0 000-10z"/>
-                </svg>
-                <!-- Moon icon (for dark mode) -->
-                <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-                </svg>
-                </button>
-            </div>
-
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-button" class="md:hidden text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 focus:outline-none">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-                </svg>
-            </button>
-        </nav>
-
-        <!-- Mobile Menu (initially hidden) -->
-        <div id="mobile-menu" class="md:hidden hidden bg-gray-50 dark:bg-gray-800 py-4 px-4 sm:px-6">
-            <a href="#about" class="block py-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200 font-medium border-b border-gray-200 dark:border-gray-700">About</a>
-            <a href="#products" class="block py-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200 font-medium border-b border-gray-200 dark:border-gray-700">Products</a>
-            <a href="#offices" class="block py-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200 font-medium border-b border-gray-200 dark:border-gray-700">Our Offices</a>
-            <a href="#contact" class="block py-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200 font-medium border-b border-gray-200 dark:border-gray-700">Contact</a>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo-section">
+                    <img src="./assets/mahusa logo.png" alt="Mahsua Logo" class="logo-img" onerror="this.src='https://placehold.co/200x60/ec489a/white?text=MAHSUA'">
+                </div>
+                <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+                <ul class="nav-links" id="navMenu">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#offices">Our Offices</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="https://mbill.mahsua.com/" target="_blank" class="theme-toggle" style="text-decoration: none; display: inline-block;"><i class="fas fa-user-shield"></i> Admin</a></li>
+                    <li><button class="theme-toggle" id="darkModeToggleBtn">☀️ Light</button></li>
+                </ul>
+            </nav>
         </div>
     </header>
 
     <main>
-        <!-- Page 1: Hero Section -->
-        <!-- APPLIED the new hero-full-screen class and REMOVED full-page-section -->
-        <section id="hero" class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl text-center hero-full-screen">
-            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight tracking-tight text-gray-800 dark:text-gray-100 mb-4 animate-on-scroll">
-                <span class="text-black dark:text-white">Organizing the world’s</span>
-                <span class="text-pink-500">information</span>
-                <span class="text-black dark:text-white">and making it</span>
-                <span class="text-green-500">universally accessible</span>
-                <span class="text-black dark:text-white">and</span>
-                <span class="text-blue-500">useful</span>
-            </h1>
-            <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto animate-on-scroll">
-                MAHSUA is a forward-thinking organization built on values of innovation, inclusivity, and impact.
-            </p>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container px-4 sm:px-6">
+                <!-- Removed fixed 3rem inline style, forced <br> tags, and global gradient class. Added responsive Tailwind typography -->
+                <h1 class="animate-rise delay-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-6 leading-snug tracking-tight" style="color: var(--text-primary);">
+                    Organizing the world’s 
+                    <span style="background: linear-gradient(135deg, #ec489a, #3b82f6); -webkit-background-clip: text; background-clip: text; color: transparent;">information</span>
+                    and making it 
+                    <span style="background: linear-gradient(135deg, #22c55e, #3b82f6); -webkit-background-clip: text; background-clip: text; color: transparent;">universally accessible</span>
+                    and 
+                    <span style="background: linear-gradient(135deg, #3b82f6, #ec489a); -webkit-background-clip: text; background-clip: text; color: transparent;">useful</span>
+                </h1>
+                <p class="text-lg md:text-xl max-w-2xl mx-auto animate-rise delay-2 leading-relaxed" style="color: var(--text-muted);">
+                    MAHSUA is a forward-thinking organization built on values of innovation, inclusivity, and impact.
+                </p>
+            </div>
         </section>
 
-        <!-- Page 2: Our Divisions Section -->
-        <section id="products" class="bg-gray-50 dark:bg-gray-950 full-page-section">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800 dark:text-gray-100 mb-2 text-center animate-on-scroll">
-                    <span class="text-blue-600 dark:text-blue-400">Our Divisions</span> - Mahsua Products
-                </h2>
-                <p class="text-gray-600 dark:text-gray-400 text-center mb-10 animate-on-scroll">
-                    Empowering our community by providing tailored solutions.
-                </p>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                    <!-- Division Card 1: Education -->
-                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 overflow-hidden animate-on-scroll">
-                        <!-- Product Image -->
-                        <img src="./assets/technology.jpg" alt="Mahsua Technology" class="w-full h-48 object-cover">
-                        <div class="p-6 relative">
-                            <!-- Product Name -->
-                            <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Mahsua Technology</h3>
-                            <!-- Product Description -->
-                            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Innovative, Inclusive & Open-Source Tech Solutions.</p>
-                            <!-- Learn More Link -->
-                            <a href="https://technology.mahsua.com" target="_blank" class="absolute bottom-4 right-4 text-blue-600 dark:text-blue-400 hover:underline">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6L14 10L10 14" />
-                                </svg>
-                            </a>
-                        </div>
+        <!-- Products Section (Our Divisions) -->
+        <section id="products" class="container py-16">
+            <h2 class="section-title animate-rise delay-1"><span class="gradient-heading">Our Divisions</span> - Mahsua Products</h2>
+            <p class="section-subtitle animate-rise delay-2">Empowering our community by providing tailored solutions.</p>
+            <div class="products-grid">
+                <div class="glass-card product-card animate-rise delay-1">
+                    <img src="./assets/technology.jpg" alt="Mahsua Technology">
+                    <div class="product-card-content">
+                        <h3>Mahsua Technology</h3>
+                        <p class="text-sm opacity-80">Innovative, Inclusive & Open-Source Tech Solutions.</p>
+                        <a href="https://technology.mahsua.com" target="_blank" class="product-link"><i class="fas fa-arrow-right"></i></a>
                     </div>
-                    <!-- Division Card 2: Games -->
-                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 overflow-hidden animate-on-scroll">
-                        <!-- Product Image -->
-                        <img src="./assets/game.jpg" alt="Mahsua Games" class="w-full h-48 object-cover">
-                        <div class="p-6 relative">
-                            <!-- Product Name -->
-                            <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Mahsua Games</h3>
-                            <!-- Product Description -->
-                            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">games designed to be lightweight and playable directly in a web browser.</p>
-                            <!-- Learn More Link -->
-                            <a href="https://games.mahsua.com/  " target="_blank" class="absolute bottom-4 right-4 text-blue-600 dark:text-blue-400 hover:underline">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6L14 10L10 14" />
-                                </svg>
-                            </a>
-                        </div>
+                </div>
+                <div class="glass-card product-card animate-rise delay-2">
+                    <img src="./assets/game.jpg" alt="Mahsua Games">
+                    <div class="product-card-content">
+                        <h3>Mahsua Games</h3>
+                        <p class="text-sm opacity-80">Lightweight browser-based games for everyone.</p>
+                        <a href="https://games.mahsua.com" target="_blank" class="product-link"><i class="fas fa-arrow-right"></i></a>
                     </div>
-                    <!-- Division Card 3: Games -->
-                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 overflow-hidden animate-on-scroll">
-                        <!-- Product Image -->
-                        <img src="./assets/apps.jpg" alt="Mahsua Education" class="w-full h-48 object-cover">
-                        <div class="p-6 relative">
-                            <!-- Product Name -->
-                            <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Mahsua Web Apps</h3>
-                            <!-- Product Description -->
-                            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Discover cutting-edge browser applications designed for the modern digital lifestyle.</p>
-                            <!-- Learn More Link -->
-                            <a href="https://apps.mahsua.com" target="_blank" class="absolute bottom-4 right-4 text-blue-600 dark:text-blue-400 hover:underline">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6L14 10L10 14" />
-                                </svg>
-                            </a>
-                        </div>
+                </div>
+                <div class="glass-card product-card animate-rise delay-3">
+                    <img src="./assets/apps.jpg" alt="Mahsua Web Apps">
+                    <div class="product-card-content">
+                        <h3>Mahsua Web Apps</h3>
+                        <p class="text-sm opacity-80">Cutting-edge browser applications for modern digital lifestyle.</p>
+                        <a href="https://apps.mahsua.com" target="_blank" class="product-link"><i class="fas fa-arrow-right"></i></a>
                     </div>
-                    <!-- Division Card 5: Publication -->
-                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 overflow-hidden animate-on-scroll">
-                        <!-- Product Image -->
-                        <img src="./assets/result.jpg" alt="Mahsua Publication" class="w-full h-48 object-cover">
-                        <div class="p-6 relative">
-                            <!-- Product Name -->
-                            <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Mahsua Result Portal</h3>
-                            <!-- Product Description -->
-                            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">With just a few clicks, students can instantly view and download their results anytime, anywhere.</p>
-                            <!-- Learn More Link -->
-                            <a href="https://resultportal.mahsua.com/" target="_blank" class="absolute bottom-4 right-4 text-blue-600 dark:text-blue-400 hover:underline">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6L14 10L10 14" />
-                                </svg>
-                            </a>
-                        </div>
+                </div>
+                <div class="glass-card product-card animate-rise delay-4">
+                    <img src="./assets/result.jpg" alt="Mahsua Result Portal">
+                    <div class="product-card-content">
+                        <h3>Mahsua Result Portal</h3>
+                        <p class="text-sm opacity-80">Instant result viewing and download for students.</p>
+                        <a href="https://resultportal.mahsua.com" target="_blank" class="product-link"><i class="fas fa-arrow-right"></i></a>
                     </div>
-                    <!-- Division Card 6: R&D -->
-                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 overflow-hidden animate-on-scroll">
-                        <!-- Product Image -->
-                        <img src="./assets/education.jpg" alt="Mahsua Research & Development" class="w-full h-48 object-cover">
-                        <div class="p-6 relative">
-                            <!-- Product Name -->
-                            <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Mahsua Education</h3>
-                            <!-- Product Description -->
-                            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">open-source, knowledge-sharing platform designed to make learning more accessible, inclusive, and impactful.</p>
-                            <!-- Learn More Link -->
-                            <a href="https://education.mahsua.com" target="_blank" class="absolute bottom-4 right-4 text-blue-600 dark:text-blue-400 hover:underline">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6L14 10L10 14" />
-                                </svg>
-                            </a>
-                        </div>
+                </div>
+                <div class="glass-card product-card animate-rise delay-1">
+                    <img src="./assets/education.jpg" alt="Mahsua Education">
+                    <div class="product-card-content">
+                        <h3>Mahsua Education</h3>
+                        <p class="text-sm opacity-80">Open-source knowledge-sharing platform for accessible learning.</p>
+                        <a href="https://education.mahsua.com" target="_blank" class="product-link"><i class="fas fa-arrow-right"></i></a>
                     </div>
-                    <!-- Division Card 3: Market -->
-                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 overflow-hidden animate-on-scroll">
-                        <!-- Product Image -->
-                        <img src="./assets/digital_india.png" alt="Mahsua Market" class="w-full h-48 object-cover">
-                        <div class="p-6 relative">
-                            <!-- Product Name -->
-                            <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Mahsua Digital India + CSC</h3>
-                            <!-- Product Description -->
-                            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">Mahsua Digital Service Center is a one-stop solution for all your government, financial, digital, and daily service needs.</p>
-                            <!-- Learn More Link -->
-                            <a href="https://digitalseva.mahsua.com/" target="_blank" class="absolute bottom-4 right-4 text-blue-600 dark:text-blue-400 hover:underline">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6L14 10L10 14" />
-                                </svg>
-                            </a>
-                        </div>
+                </div>
+                <div class="glass-card product-card animate-rise delay-2">
+                    <img src="./assets/digital_india.png" alt="Mahsua Digital India">
+                    <div class="product-card-content">
+                        <h3>Mahsua Digital India + CSC</h3>
+                        <p class="text-sm opacity-80">One-stop solution for government, financial & digital services.</p>
+                        <a href="https://digitalseva.mahsua.com" target="_blank" class="product-link"><i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
         </section>
-        
-        <!-- Page 3: About Section -->
-        <section id="about" class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl full-page-section">
-            <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-sm text-center animate-on-scroll">
-                <h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-6">About MAHSUA</h2>
-                <p class="text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto">
+
+        <!-- About Section -->
+        <section id="about" class="container py-16">
+            <div class="glass-card p-8 md:p-10 text-center max-w-4xl mx-auto animate-rise delay-1">
+                <h2 class="text-3xl font-bold mb-4 gradient-heading">About MAHSUA</h2>
+                <p class="text-white-600 dark:text-gray-300 leading-relaxed">
                     Founded with the vision of creating accessible solutions for everyone, we combine creativity with technology to bring ideas to life. We are proud to be women-led, focusing on delivering reliable, practical, and human-centered solutions across diverse industries. Whether it’s helping a business establish its digital presence, enabling students with open learning, or publishing insightful knowledge resources, MAHSUA stands as a trusted partner for progress.
                 </p>
-                <p class="text-lg font-bold mt-8 text-blue-600 dark:text-blue-500">
+                <p class="text-lg font-bold mt-6" style="color: var(--accent-pink);">
                     Turning opportunities into reality — for businesses, communities, and individuals alike.
                 </p>
             </div>
         </section>
 
-        <!-- Page 4: Why Choose MAHSUA Section -->
-        <section id="why-choose" class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl full-page-section">
-            <h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-8 text-center animate-on-scroll">Why Choose MAHSUA?</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="flex items-start bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm animate-on-scroll">
-                    <span class="text-blue-600 dark:text-blue-400 text-2xl mr-4 mt-1">✓</span>
-                    <div>
-                        <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-1">Women-led & Impact-driven</h3>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm">Empowering communities through innovation.</p>
+        <!-- Why Choose MAHSUA -->
+        <section id="why-choose" class="container py-16">
+            <h2 class="section-title animate-rise delay-1">Why Choose MAHSUA?</h2>
+            <div class="feature-list">
+                <div class="feature-item animate-rise delay-1"><span class="feature-icon">✓</span><div><h3 class="font-semibold">Women-led & Impact-driven</h3><p class="text-sm opacity-80">Empowering communities through innovation.</p></div></div>
+                <div class="feature-item animate-rise delay-2"><span class="feature-icon">✓</span><div><h3 class="font-semibold">End-to-End Solutions</h3><p class="text-sm opacity-80">From digital growth to personal learning.</p></div></div>
+                <div class="feature-item animate-rise delay-3"><span class="feature-icon">✓</span><div><h3 class="font-semibold">Affordable & Accessible</h3><p class="text-sm opacity-80">Designed for startups, SMEs, and individuals.</p></div></div>
+                <div class="feature-item animate-rise delay-4"><span class="feature-icon">✓</span><div><h3 class="font-semibold">Global Vision, Local Impact</h3><p class="text-sm opacity-80">We bridge opportunities across borders.</p></div></div>
+                <div class="feature-item animate-rise delay-1"><span class="feature-icon">✓</span><div><h3 class="font-semibold">Innovation with a Human Touch</h3><p class="text-sm opacity-80">Not just services — real, lasting relationships.</p></div></div>
+                <div class="feature-item animate-rise delay-2"><span class="feature-icon">✓</span><div><h3 class="font-semibold">Purpose-Driven Growth</h3><p class="text-sm opacity-80">Achieving your goals with a focus on shared values.</p></div></div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials" class="container py-16">
+            <h2 class="section-title animate-rise delay-1">What Our Clients Say</h2>
+            <div class="testimonials-grid">
+                <div class="glass-card p-6 animate-rise delay-2">
+                    <p class="italic">“MAHSUA helped us take our small business online with ease. Their team really cares!”</p>
+                    <p class="font-semibold text-right mt-4">- Small Business Owner</p>
+                </div>
+                <div class="glass-card p-6 animate-rise delay-3">
+                    <p class="italic">“The learning resources at Mahsua Education gave me the confidence to upskill in my career.”</p>
+                    <p class="font-semibold text-right mt-4">- Student</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Offices -->
+        <section id="offices" class="container py-16">
+            <h2 class="section-title animate-rise delay-1">Our Offices</h2>
+            <div class="offices-grid">
+                <div class="glass-card office-card animate-rise delay-2">
+                    <img src="./assets/india.jpg" alt="Office in India">
+                    <div class="office-card-content">
+                        <h3 class="text-xl font-bold mb-2">MAHSUA INDIA</h3>
+                        <p class="text-sm mb-4">Rewa, Madhya Pradesh, India, 486114</p>
+                        <a href="https://maps.app.goo.gl/VrdtiHjR3xppYjqq6" target="_blank" class="btn-outline text-sm">View on Map</a>
                     </div>
                 </div>
-                <div class="flex items-start bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm animate-on-scroll">
-                    <span class="text-pink-600 dark:text-pink-400 text-2xl mr-4 mt-1">✓</span>
-                    <div>
-                        <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-1">End-to-End Solutions</h3>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm">From digital growth to personal learning.</p>
-                    </div>
-                </div>
-                <div class="flex items-start bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm animate-on-scroll">
-                    <span class="text-green-600 dark:text-green-400 text-2xl mr-4 mt-1">✓</span>
-                    <div>
-                        <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-1">Affordable & Accessible</h3>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm">Designed for startups, SMEs, and individuals.</p>
-                    </div>
-                </div>
-                <div class="flex items-start bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm animate-on-scroll">
-                    <span class="text-yellow-600 dark:text-yellow-400 text-2xl mr-4 mt-1">✓</span>
-                    <div>
-                        <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-1">Global Vision, Local Impact</h3>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm">We bridge opportunities across borders.</p>
-                    </div>
-                </div>
-                <div class="flex items-start bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm animate-on-scroll">
-                    <span class="text-red-600 dark:text-red-400 text-2xl mr-4 mt-1">✓</span>
-                    <div>
-                        <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-1">Innovation with a Human Touch</h3>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm">Not just services — real, lasting relationships.</p>
-                    </div>
-                </div>
-                <div class="flex items-start bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm animate-on-scroll">
-                    <span class="text-indigo-600 dark:text-indigo-400 text-2xl mr-4 mt-1">✓</span>
-                    <div>
-                        <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-1">Purpose-Driven Growth</h3>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm">Achieving your goals with a focus on shared values.</p>
+                <div class="glass-card office-card animate-rise delay-3">
+                    <img src="./assets/singapore.jpg" alt="Office in Singapore">
+                    <div class="office-card-content">
+                        <h3 class="text-xl font-bold mb-2">MAHSUA SINGAPORE</h3>
+                        <p class="text-sm mb-4">244 South Bridge Rd, Singapore 058793</p>
+                        <a href="https://maps.app.goo.gl/31tTBynJ2g9qYnzD6" target="_blank" class="btn-outline text-sm">View on Map</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Page 5: Testimonials Section -->
-        <section id="testimonials" class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl full-page-section">
-            <h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-8 text-center animate-on-scroll">What Our Clients Say</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Testimonial 1 -->
-                <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm animate-on-scroll">
-                    <p class="text-gray-600 dark:text-gray-400 italic mb-4">
-                        “MAHSUA helped us take our small business online with ease. Their team really cares!”
-                    </p>
-                    <p class="font-semibold text-right text-gray-800 dark:text-gray-100 text-sm">- Small Business Owner</p>
-                </div>
-                <!-- Testimonial 2 -->
-                <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm animate-on-scroll">
-                    <p class="text-gray-600 dark:text-gray-400 italic mb-4">
-                        “The learning resources at Mahsua Education gave me the confidence to upskill in my career.”
-                    </p>
-                    <p class="font-semibold text-right text-gray-800 dark:text-gray-100 text-sm">- Student</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- New Section: Our Offices -->
-        <section id="offices" class="bg-gray-50 dark:bg-gray-950 py-16 md:py-24">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-                <h2 class="text-3xl font-extrabold text-gray-800 dark:text-gray-100 mb-10 text-center animate-on-scroll">Our Offices</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <!-- Indian Office Card -->
-                    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-lg overflow-hidden flex flex-col items-center animate-on-scroll">
-                        <img src="./assets/india.jpg" alt="Office in India" class="w-full object-cover rounded-t-2xl">
-                        <div class="p-8 text-center flex-grow flex flex-col justify-between">
-                            <div>
-                                <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">MAHSUA INDIA</h3>
-                                <p class="text-gray-600 dark:text-gray-400 mb-4">Rewa, Madhya Pradesh, India, 486114</p>
-                            </div>
-                            <a href="https://maps.app.goo.gl/VrdtiHjR3xppYjqq6" target="_blank" class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-full text-sm font-medium text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition duration-200 mt-auto">
-                                View on Map
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- USA Office Card -->
-                    <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-lg overflow-hidden flex flex-col items-center animate-on-scroll">
-                        <img src="./assets/singapore.jpg" alt="Office in USA" class="w-full object-cover rounded-t-2xl">
-                        <div class="p-8 text-center flex-grow flex flex-col justify-between">
-                            <div>
-                                <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">MAHSUA SINGAPORE</h3>
-                                <p class="text-gray-600 dark:text-gray-400 mb-4">244 South Bridge Rd, Singapore 058793</p>
-                            </div>
-                            <a href="https://maps.app.goo.gl/31tTBynJ2g9qYnzD6" target="_blank" class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-full text-sm font-medium text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition duration-200 mt-auto">
-                                View on Map
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Updated Section: Contact -->
-        <section id="contact" class="contact-bg py-16 md:py-24 animate-on-scroll">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-                <div class="grid grid-cols-1 md:grid-cols-2 bg-white dark:bg-gray-900 rounded-3xl shadow-xl overflow-hidden">
-                    <!-- Left Column: Contact Form -->
-                    <div class="p-8 lg:p-12">
-                        <div class="text-pink-500 text-sm font-semibold tracking-wide uppercase mb-2">Let's Collaborate</div>
-                        <h2 class="text-2xl md:text-3xl font-extrabold text-gray-800 dark:text-gray-100 mb-6">Any enquiry? Write and Submit!</h2>
+        <!-- Contact Section -->
+        <section id="contact" class="container py-16">
+            <div class="contact-form-card animate-rise delay-1">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="text-pink-500 text-sm font-semibold uppercase mb-2">Let's Collaborate</div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold mb-4 gradient-heading">Any enquiry? Write and Submit!</h2>
                         <form id="contactForm" class="space-y-4">
-                            <!-- Full Name and Email Address -->
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="fullName" class="sr-only">Full Name</label>
-                                    <input type="text" id="fullName" name="fullName" placeholder="Full Name" class="w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500 p-3" required>
-                                </div>
-                                <div>
-                                    <label for="email" class="sr-only">Email Address</label>
-                                    <input type="email" id="email" name="email" placeholder="Email Address" class="w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500 p-3" required>
-                                </div>
+                                <div class="form-group"><input type="text" id="fullName" placeholder="Full Name" required></div>
+                                <div class="form-group"><input type="email" id="email" placeholder="Email Address" required></div>
                             </div>
-                            <!-- Contact Number and Subject -->
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="phone" class="sr-only">Contact Number</label>
-                                    <input type="tel" id="phone" name="phone" placeholder="Contact Number" class="w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500 p-3" required>
-                                </div>
-                                <div>
-                                    <label for="subject" class="sr-only">Subject</label>
-                                    <input type="text" id="subject" name="subject" placeholder="Subject" class="w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500 p-3" required>
-                                </div>
+                                <div class="form-group"><input type="tel" id="phone" placeholder="Contact Number" required></div>
+                                <div class="form-group"><input type="text" id="subject" placeholder="Subject" required></div>
                             </div>
-                            <!-- Message -->
-                            <div>
-                                <label for="message" class="sr-only">Message</label>
-                                <textarea id="message" name="message" rows="4" placeholder="Message" class="w-full rounded-md border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 shadow-sm focus:ring-pink-500 focus:border-pink-500 p-3" required></textarea>
-                            </div>
-                            <!-- Submit Button -->
-                            <button type="submit" class="w-full inline-flex justify-center items-center px-6 py-4 border border-transparent text-lg font-bold rounded-full shadow-lg text-white bg-pink-600 hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 transform transition duration-300 hover:scale-105">
-                                Submit
-                                <!-- Arrow SVG -->
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                </svg>
-                            </button>
-                            <div class="text-center text-sm text-gray-500 dark:text-gray-400 mt-2 flex items-center justify-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                                </svg>
-                                We hate spam, and we respect your privacy.
-                            </div>
+                            <div class="form-group"><textarea id="message" rows="4" placeholder="Message" required></textarea></div>
+                            <button type="submit" class="btn-primary w-full">Submit <i class="fas fa-arrow-right ml-2"></i></button>
+                            <p class="text-center text-sm opacity-70"><i class="fas fa-lock"></i> We hate spam, and we respect your privacy.</p>
                         </form>
                     </div>
-                    <!-- Right Column: Image and Decor -->
-                    <div class="hidden md:block relative bg-white dark:bg-gray-900 p-8">
-                        <!-- Image with a pink border -->
-                        <div class="relative w-full h-full">
-                            <img src="./assets/enquiry.jpg" alt="Woman on a call" class="w-full h-full object-cover rounded-3xl ">
-                            <!-- Dotted pattern -->
-                            <div class="absolute -top-4 -right-4 w-1/4 h-1/4 flex flex-wrap gap-2 opacity-50">
-                                <div class="w-2 h-2 rounded-full bg-pink-500"></div>
-                                <div class="w-2 h-2 rounded-full bg-pink-500"></div>
-                                <div class="w-2 h-2 rounded-full bg-pink-500"></div>
-                                <div class="w-2 h-2 rounded-full bg-pink-500"></div>
-                                <div class="w-2 h-2 rounded-full bg-pink-500"></div>
-                                <div class="w-2 h-2 rounded-full bg-pink-500"></div>
-                                <div class="w-2 h-2 rounded-full bg-pink-500"></div>
-                                <div class="w-2 h-2 rounded-full bg-pink-500"></div>
-                            </div>
-                            <!-- Wave pattern (simplified) -->
-                            <div class="absolute -bottom-8 right-8">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20" class="w-24 h-6 text-pink-500 fill-current opacity-70">
-                                    <path d="M0 10 C 25 2, 75 18, 100 10 S 75 2, 50 10 S 25 18, 0 10 Z"></path>
-                                </svg>
-                            </div>
-                            <!-- Single large pink dot -->
-                            <div class="absolute -bottom-4 -right-4 w-4 h-4 rounded-full bg-pink-500"></div>
-                        </div>
+                    <div class="hidden md:block relative">
+                        <img src="./assets/enquiry.jpg" alt="Contact" class="w-full h-full object-cover rounded-3xl">
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer Section -->
-    <footer class="bg-gray-100 dark:bg-gray-900 text-gray-500 dark:text-gray-400 py-8">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-6xl">
-            <p class="text-sm">&copy; 2025 MAHSUA. All Rights Reserved.</p>
-            <div class="flex flex-wrap justify-center space-x-4 mt-4 text-xs">
-                <a href="#about" class="hover:underline">About</a>
-                <span>•</span>
-                <a href="#products" class="hover:underline">Products</a>
-                <span>•</span>
-                <a href="#offices" class="hover:underline">Our Offices</a>
-                <span>•</span>
-                <a href="#contact" class="hover:underline">Contact</a>
-                <span>•</span>
-                <a href="https://technology.mahsua.com/pages/privacy-policy.html" class="hover:underline">Privacy</a>
-                <span>•</span>
+    <footer>
+        <div class="container">
+            <p class="text-sm">© 2025 MAHSUA. All Rights Reserved.</p>
+            <div class="flex flex-wrap justify-center gap-4 mt-4 text-xs">
+                <a href="#about" class="hover:underline">About</a> <span>•</span>
+                <a href="#products" class="hover:underline">Products</a> <span>•</span>
+                <a href="#offices" class="hover:underline">Our Offices</a> <span>•</span>
+                <a href="#contact" class="hover:underline">Contact</a> <span>•</span>
+                <a href="https://technology.mahsua.com/pages/privacy-policy.html" class="hover:underline">Privacy</a> <span>•</span>
                 <a href="https://technology.mahsua.com/pages/terms-and-condition.html" class="hover:underline">Terms and Conditions</a>
             </div>
         </div>
-    </footer>    
-    <!-- Link to the external JavaScript file -->
+    </footer>
+
     <script>
-        // Mobile menu toggle functionality
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        
-        // WhatsApp link generation with custom validation message
-        const contactForm = document.getElementById('contactForm');
-        
-        contactForm.addEventListener('submit', (event) => {
-            event.preventDefault();
-            
-            const fullName = document.getElementById('fullName').value;
-            const email = document.getElementById('email').value;
-            const phone = document.getElementById('phone').value;
-            const subject = document.getElementById('subject').value;
-            const message = document.getElementById('message').value;
-            
-            // Check if all required fields are filled
-            if (fullName && email && phone && subject && message) {
-                const whatsappMessage = `Hello MAHSUA Team,\n\nI am ${fullName} (${email}), my phone number is ${phone}. My query is regarding: ${subject}.\n\nMessage: ${message}`;
-                
-                const encodedMessage = encodeURIComponent(whatsappMessage);
-                const whatsappUrl = `https://wa.me/919752107808?text=${encodedMessage}`;
-                
-                window.open(whatsappUrl, '_blank');
-            } else {
-                // Since we're using required attributes, this should ideally not be needed,
-                // but as a fallback, we can log a message.
-                console.error("Please fill out all required fields.");
-            }
+        // Dark Mode
+        function initTheme() {
+            const saved = localStorage.getItem('theme') || 'dark';
+            document.body.setAttribute('data-mode', saved);
+            const toggleBtn = document.getElementById('darkModeToggleBtn');
+            if(toggleBtn) toggleBtn.innerText = saved === 'dark' ? '☀️ Light' : '🌙 Dark';
+        }
+        function toggleDarkMode() {
+            const current = document.body.getAttribute('data-mode');
+            const newMode = current === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-mode', newMode);
+            localStorage.setItem('theme', newMode);
+            const btn = document.getElementById('darkModeToggleBtn');
+            if(btn) btn.innerText = newMode === 'dark' ? '☀️ Light' : '🌙 Dark';
+        }
+        document.getElementById('darkModeToggleBtn')?.addEventListener('click', toggleDarkMode);
+        initTheme();
+
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgressBar').style.width = scrolled + '%';
         });
 
-        // JavaScript for scroll-based animations
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    // Unobserve to ensure the animation only runs once per element.
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
+        // Mobile Menu
+        window.toggleMobileMenu = function() {
+            document.getElementById('navMenu').classList.toggle('show');
+        }
 
-        document.querySelectorAll('.animate-on-scroll').forEach(element => {
-            observer.observe(element);
-        });
-
-        // --- Dual Cursor Effect with Smooth Lag ---
+        // Custom Cursor
         const cursorDot = document.getElementById('cursor-dot');
         const cursorOutline = document.getElementById('cursor-outline');
-
-        let mouseX = 0, mouseY = 0;
-        let outlineX = 0, outlineY = 0;
-
+        let mouseX = 0, mouseY = 0, outlineX = 0, outlineY = 0;
         document.addEventListener('mousemove', (e) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
             cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
         });
-
-        // Animate outline with smooth delay
         function animateOutline() {
-            outlineX += (mouseX - outlineX) * 0.15; // adjust 0.15 → higher = faster catch-up
+            outlineX += (mouseX - outlineX) * 0.15;
             outlineY += (mouseY - outlineY) * 0.15;
             cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px)`;
             requestAnimationFrame(animateOutline);
         }
         animateOutline();
-
-        // Click expand
         document.addEventListener('mousedown', () => cursorOutline.classList.add('click'));
         document.addEventListener('mouseup', () => cursorOutline.classList.remove('click'));
-
-        // Hover links/buttons
         document.querySelectorAll('a, button').forEach(el => {
             el.addEventListener('mouseenter', () => cursorOutline.classList.add('hover'));
             el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hover'));
         });
 
-        // --- Theme Toggle ---
-        const themeToggle = document.getElementById('theme-toggle');
-        const sunIcon = document.getElementById('sun-icon');
-        const moonIcon = document.getElementById('moon-icon');
-        const html = document.documentElement;
-
-        // Load saved theme or system preference
-        if (localStorage.getItem('theme') === 'dark' || 
-            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        html.classList.add('dark');
-        moonIcon.classList.add('hidden');
-        sunIcon.classList.remove('hidden');
-        } else {
-        html.classList.remove('dark');
-        sunIcon.classList.add('hidden');
-        moonIcon.classList.remove('hidden');
+        // Contact Form WhatsApp
+        const contactForm = document.getElementById('contactForm');
+        const toast = document.getElementById('toastMessage');
+        function showToast(msg) {
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
         }
-
-        // Toggle on button click
-        themeToggle.addEventListener('click', () => {
-        if (html.classList.contains('dark')) {
-            html.classList.remove('dark');
-            localStorage.setItem('theme', 'light');
-            sunIcon.classList.add('hidden');
-            moonIcon.classList.remove('hidden');
-        } else {
-            html.classList.add('dark');
-            localStorage.setItem('theme', 'dark');
-            moonIcon.classList.add('hidden');
-            sunIcon.classList.remove('hidden');
-        }
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if(!fullName || !email || !phone || !subject || !message) {
+                showToast('Please fill all required fields.');
+                return;
+            }
+            const waMsg = `Hello MAHSUA Team,%0A%0AI am ${fullName} (${email}), my phone number is ${phone}. My query is regarding: ${subject}.%0A%0AMessage: ${message}`;
+            window.open(`https://wa.me/919752107808?text=${encodeURIComponent(waMsg)}`, '_blank');
+            showToast('Redirecting to WhatsApp...');
+            contactForm.reset();
         });
 
-
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.animate-rise').forEach(el => observer.observe(el));
     </script>
 </body>
 </html>
