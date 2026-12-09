@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9351361840615541" crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-9351361840615541">
+    <!-- Google tag (gtag.js) -->
+    <meta name="google-site-verification" content="Wegb5F9vi3WE2Lj7NdWWL4r1lxR2OLDY-zVhkRM6UDA" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KPZV4E8XEY"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-KPZV4E8XEY');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>सुबह की ताजा खबरें: रीवा | सतना | MAHSUA News</title>
+    <meta name="description" content="रीवा और सतना की आज की प्रमुख ताजा खबरें — कानून-व्यवस्था, प्रशासन, रेलवे, स्लीमनाबाद टनल और मौसम बुलेटिन।">
+    <link rel="icon" href="../favicon.png" type="image/png">
+    <!-- Google Fonts: Outfit + Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-gradient-start: #ffe6f0;
+            --bg-gradient-middle: #e0f3ff;
+            --bg-gradient-end: #e6ffe6;
+            --container-bg: rgba(255, 255, 255, 0.92);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(236, 72, 153, 0.25);
+            --text-primary: #1a202c;
+            --text-secondary: #2d3748;
+            --text-muted: #4a5568;
+            --accent-pink: #ec489a;
+            --accent-blue: #3b82f6;
+            --accent-green: #22c55e;
+            --shadow-sm: 0 20px 35px -12px rgba(0,0,0,0.08);
+        }
+        [data-mode="dark"] {
+            --bg-gradient-start: #1a1a2e;
+            --bg-gradient-middle: #16213e;
+            --bg-gradient-end: #0f3460;
+            --container-bg: rgba(30, 41, 59, 0.92);
+            --card-bg: rgba(30, 41, 59, 0.95);
+            --glass-border: rgba(236, 72, 153, 0.35);
+            --text-primary: #e2e8f0;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-pink: #f472b6;
+            --accent-blue: #60a5fa;
+            --accent-green: #4ade80;
+            --shadow-sm: 0 20px 35px -12px rgba(0,0,0,0.4);
+        }
+        body {
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-middle), var(--bg-gradient-end));
+            color: var(--text-secondary);
+            transition: background 0.3s ease, color 0.2s ease;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+        main { flex: 1; }
+        #scrollProgressBar {
+            position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+            background: linear-gradient(90deg, #ec489a, #3b82f6, #22c55e);
+            z-index: 1000;
+        }
+        header {
+            background: var(--container-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky; top: 0; z-index: 100;
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; flex-wrap: wrap; }
+        .logo-img { height: 48px; width: auto; }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; list-style: none; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; font-weight: 500; color: var(--text-primary); }
+        .nav-links a:hover, .nav-links a.active { color: #ec489a; font-weight: 600; }
+        .theme-toggle {
+            background: rgba(236, 72, 153, 0.15); border: 1px solid var(--glass-border);
+            padding: 0.5rem 1.2rem; border-radius: 60px; font-weight: 600; cursor: pointer;
+            color: var(--text-primary);
+        }
+        .hamburger { display: none; font-size: 2rem; background: none; border: none; color: var(--text-primary); cursor: pointer; }
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        .news-item-card {
+            border-left: 4px solid #ec489a;
+            background: rgba(148, 163, 184, 0.08);
+            border-radius: 12px;
+            padding: 16px 18px;
+        }
+        .news-item-card.satna {
+            border-left-color: #3b82f6;
+        }
+        .btn-outline {
+            background: transparent; border: 2px solid #3b82f6; color: var(--accent-blue);
+            padding: 0.6rem 1.4rem; border-radius: 40px; font-weight: 600;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        .btn-outline:hover { background: #3b82f6; color: white; }
+        footer {
+            margin-top: 4rem; background: var(--container-bg);
+            border-top: 1px solid var(--glass-border); padding: 2rem 0; text-align: center;
+        }
+        @media (max-width: 780px) {
+            .hamburger { display: block; }
+            .nav-links {
+                display: none; width: 100%; flex-direction: column;
+                background: var(--container-bg); padding: 1.5rem; border-radius: 28px;
+                margin-top: 1rem; gap: 1rem; text-align: center;
+            }
+            .nav-links.show { display: flex; }
+        }
+    </style>
+</head>
+<body data-mode="light">
+    <div id="scrollProgressBar"></div>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo-section">
+                    <a href="../index.html">
+                        <img src="../assets/mahusa logo.png" alt="Mahsua Logo" class="logo-img" onerror="this.src='https://placehold.co/200x60/ec489a/white?text=MAHSUA'">
+                    </a>
+                </div>
+                <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+                <ul class="nav-links" id="navMenu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../jobs.html">Jobs</a></li>
+                    <li><a href="../news.html" class="active">News</a></li>
+                    <li><a href="../index.html#products">Products</a></li>
+                    <li><a href="../index.html#contact">Contact</a></li>
+                    <li><a href="https://mbill.mahsua.com/" target="_blank" class="theme-toggle" style="text-decoration: none; display: inline-block;"><i class="fas fa-user-shield"></i> Admin</a></li>
+                    <li><button class="theme-toggle" id="darkModeToggleBtn">🌙 Dark</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container py-8 max-w-4xl">
+        <div class="text-sm mb-5 flex items-center gap-2" style="color: var(--text-muted);">
+            <a href="../index.html" class="hover:underline">Home</a>
+            <span>/</span>
+            <a href="../news.html" class="hover:underline">News</a>
+            <span>/</span>
+            <span style="color: var(--accent-pink); font-weight: 600;">रीवा • सतना बुलेटिन</span>
+        </div>
+
+        <article class="glass-card">
+            <!-- Blurred Picture Header -->
+            <div class="relative overflow-hidden p-7 sm:p-10 text-white">
+                <div style="position:absolute;inset:0;background-image:url('../news_assets/image10.jpg');background-size:cover;background-position:center;filter:blur(3px);transform:scale(1.08);z-index:0;"></div>
+                <div style="position:absolute;inset:0;background:linear-gradient(135deg, rgba(7,25,48,0.56), rgba(11,37,69,0.46));z-index:1;"></div>
+                <div class="relative z-10">
+                    <div class="flex flex-wrap items-center gap-3 mb-3">
+                        <span class="px-3 py-1 rounded text-xs font-bold uppercase tracking-wider bg-pink-600 text-white">सुबह की ताजा खबरें</span>
+                        <span class="text-xs opacity-90"><i class="far fa-calendar-alt mr-1"></i> 09 दिसम्बर 2026</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold mb-2">सुबह की ताजा खबरें: रीवा | सतना</h1>
+                    <p class="text-sm sm:text-base opacity-90">विंध्य क्षेत्र (रीवा और सतना) की आज की प्रमुख घटनाएं, प्रशासनिक फैसले, रेलवे, विकास परियोजनाएं और मौसम अपडेट।</p>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-8">
+
+                <!-- Rewa News Section -->
+                <section class="space-y-4">
+                    <h2 class="text-2xl font-extrabold flex items-center gap-2" style="color: var(--text-primary);">
+                        <span class="px-3 py-1 rounded-lg text-sm bg-pink-500/15 text-pink-600">रीवा</span>
+                        रीवा की प्रमुख खबरों का विस्तार
+                    </h2>
+
+                    <div class="news-item-card space-y-1.5">
+                        <h3 class="font-bold text-lg" style="color: var(--text-primary);">1. आनंद नगर में दो गुटों के बीच खूनी संघर्ष और गोलीबारी</h3>
+                        <p class="text-sm sm:text-base leading-relaxed">
+                            रीवा के विश्वविद्यालय थाना क्षेत्र अंतर्गत आनंद नगर में दो पक्षों के बीच पुराने विवाद को लेकर हिंसक झड़प हो गई। कार में सवार होकर आए करीब आधा दर्जन युवकों ने बुलेट सवार विपिन मिश्रा पर बेसबॉल बैट और डंडों से हमला कर दिया, जिसके बाद दोनों पक्षों की ओर से गोलियां चलाई गईं। इस फायरिंग में दो युवकों के पैर में गोली लगी है। एडिशनल एसपी भावना मरावी के अनुसार, पुलिस ने घटनास्थल से साक्ष्य जुटाकर आरोपियों की तलाश शुरू कर दी है।
+                        </p>
+                        <div class="text-xs opacity-75 font-medium">स्रोत: अमर उजाला रीवा</div>
+                    </div>
+
+                    <div class="news-item-card space-y-1.5">
+                        <h3 class="font-bold text-lg" style="color: var(--text-primary);">2. जोगिनिहाई टोल प्लाजा पर फास्टैग विवाद में फायरिंग</h3>
+                        <p class="text-sm sm:text-base leading-relaxed">
+                            रायपुर कर्चुलियान थाना क्षेत्र के जोगिनिहाई टोल प्लाजा पर रविवार देर रात महाराष्ट्र (नासिक) से उत्तर प्रदेश के जौनपुर जा रहे कार सवार युवकों और टोल कर्मचारियों के बीच फास्टैग से टोल टैक्स कटने में देरी को लेकर विवाद हो गया। कहासुनी मारपीट में बदल गई और कार सवार राकेश सिंह ने पिस्तौल से गोली चला दी, जिससे प्लाजा पर अफरा-तफरी मच गई। पुलिस ने त्वरित कार्रवाई करते हुए चारों आरोपियों—राकेश सिंह, शशांक सिंह, जयपाल सिंह और सूरज तिवारी—के खिलाफ आर्म्स एक्ट और भारतीय न्याय संहिता के तहत मामला दर्ज कर एक पिस्तौल और चार जिंदा कारतूस बरामद किए हैं।
+                        </p>
+                        <div class="text-xs opacity-75 font-medium">स्रोत: दैनिक भास्कर रीवा</div>
+                    </div>
+
+                    <div class="news-item-card space-y-1.5">
+                        <h3 class="font-bold text-lg" style="color: var(--text-primary);">3. चोरहटा दोहरे हत्याकांड का आरोपी गिरफ्तार और मऊगंज में बड़ी चोरी</h3>
+                        <p class="text-sm sm:text-base leading-relaxed">
+                            रीवा के चोरहटा थाना क्षेत्र में अपनी मां और बहन की कुल्हाड़ी से हत्या करने वाले आरोपी युवक को पुलिस ने गिरफ्तार कर लिया है; पीड़ित पिता ने प्रशासन से आरोपी के लिए फांसी की सजा की मांग की है। वहीं, मऊगंज जिले में एक शादी वाले घर में बेटी की विदाई से ठीक पहले चोरों ने सेंध लगाकर करीब 50 लाख रुपये कीमत के सोने-चांदी के गहने चोरी कर लिए।
+                        </p>
+                        <div class="text-xs opacity-75 font-medium">स्रोत: दैनिक भास्कर रीवा</div>
+                    </div>
+
+                    <div class="news-item-card space-y-1.5">
+                        <h3 class="font-bold text-lg" style="color: var(--text-primary);">4. सड़क दुर्घटनाएं और प्रशासनिक हलचल</h3>
+                        <p class="text-sm sm:text-base leading-relaxed">
+                            राष्ट्रीय राजमार्ग-39 पर एक तेज रफ्तार कार ने स्कूटी को टक्कर मारने के बाद बिजली के खंभे को क्षतिग्रस्त कर दिया, जिससे दो लोग गंभीर रूप से घायल हो गए। एक अन्य घटना में कमिश्नर बंगले के सामने पूर्व अस्पताल अधीक्षक डॉ. राहुल मिश्रा की कार अनियंत्रित होकर पेड़ से टकरा गई, लेकिन समय पर एयरबैग खुलने से उनकी जान बच गई। प्रशासनिक मोर्चे पर, रीवा कलेक्टर ने धान खरीदी केंद्रों पर मिल रही अनियमितताओं पर अधिकारियों को कड़ी फटकार लगाई है, जबकि स्थानीय नागरिकों ने मनिकवार को अलग विधानसभा क्षेत्र बनाने की मांग को लेकर ज्ञापन सौंपा है।
+                        </p>
+                        <div class="text-xs opacity-75 font-medium">स्रोत: रीवा 24 सिटी चैनल न्यूज़ बुलेटिन</div>
+                    </div>
+
+                    <div class="news-item-card space-y-1.5">
+                        <h3 class="font-bold text-lg" style="color: var(--text-primary);">5. स्लीमनाबाद टनल से रीवा-सतना को मिलेगा नर्मदा का पानी</h3>
+                        <p class="text-sm sm:text-base leading-relaxed">
+                            विंध्य क्षेत्र की सिंचाई और पेयजल परियोजना के लिए एक बड़ा अपडेट यह है कि 12 किलोमीटर लंबी भूमिगत स्लीमनाबाद टनल से 20 दिसंबर को नर्मदा नदी का पानी प्रवाहित होना शुरू हो जाएगा। इस परियोजना से रीवा और सतना समेत कुल छह जिलों के किसानों और निवासियों को सीधा लाभ मिलेगा।
+                        </p>
+                        <div class="text-xs opacity-75 font-medium">स्रोत: नईदुनिया रीवा</div>
+                    </div>
+                </section>
+
+                <!-- Google AdSense Responsive Unit -->
+                <div class="p-4 rounded-2xl border text-center" style="border-color: var(--glass-border); background: rgba(148, 163, 184, 0.06);">
+                    <div class="text-[11px] uppercase tracking-widest opacity-60 mb-2">Advertisement</div>
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-9351361840615541"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+
+                <!-- Satna News Section -->
+                <section class="space-y-4">
+                    <h2 class="text-2xl font-extrabold flex items-center gap-2" style="color: var(--text-primary);">
+                        <span class="px-3 py-1 rounded-lg text-sm bg-blue-500/15 text-blue-600">सतना</span>
+                        सतना की प्रमुख खबरों का विस्तार
+                    </h2>
+
+                    <div class="news-item-card satna space-y-1.5">
+                        <h3 class="font-bold text-lg" style="color: var(--text-primary);">1. एयरपोर्ट विस्तार के नाम पर बुलडोजर कार्रवाई और हाई कोर्ट की रोक</h3>
+                        <p class="text-sm sm:text-base leading-relaxed">
+                            सतना एयरपोर्ट की हवाई पट्टी को 1,200 मीटर से बढ़ाकर 1,800 मीटर करने और चौड़ीकरण के लिए जिला प्रशासन और भारतीय विमानपत्तन प्राधिकरण (AAI) ने अतिक्रमण हटाने की बड़ी कार्रवाई की। सोनोरा चेक उतैली और आदर्शनगर क्षेत्र में भारी पुलिस बल की मौजूदगी में करीब 90 से अधिक कच्चे-पक्के मकानों पर बुलडोजर चलाया गया। इस दौरान स्थानीय निवासियों और पुलिस के बीच झड़प और पथराव भी हुआ, तथा विरोध प्रदर्शन कर रहे कांग्रेस विधायक सिद्धार्थ कुशवाहा को पुलिस ने हिरासत में लेकर मैहर सर्किट हाउस में नजरबंद रखा। बाद में, जबलपुर हाई कोर्ट की एकलपीठ ने रघुराजनगर तहसील के वार्ड क्रमांक 22 (सोनोरा चेक उतैली) के याचिकाकर्ताओं को बड़ी राहत देते हुए उनकी बेदखली की कार्रवाई पर 30 दिन की अंतरिम रोक लगा दी है। कोर्ट ने निवासियों को 30 कार्यदिवसों के भीतर सक्षम अधिकारी के समक्ष वैधानिक अपील दायर करने का समय दिया है।
+                        </p>
+                        <div class="text-xs opacity-75 font-medium">स्रोत: अमर उजाला | द हिंदू</div>
+                    </div>
+
+                    <div class="news-item-card satna space-y-1.5">
+                        <h3 class="font-bold text-lg" style="color: var(--text-primary);">2. इटारसी-छिवकी एक्सप्रेस दो हिस्सों में बंटी</h3>
+                        <p class="text-sm sm:text-base leading-relaxed">
+                            ट्रेन संख्या 11273 इटारसी-प्रयागराज छिवकी एक्सप्रेस चलती अवस्था में कपलर पिन निकलने के कारण दो हिस्सों में बंट गई। इंजन और यात्री कोच आगे निकल गए, जबकि गार्डयान (ब्रेक वैन) करीब 10 किलोमीटर पीछे छूट गया। इस तकनीकी गड़बड़ी से बड़ा हादसा टल गया, लेकिन ट्रैक बाधित होने के कारण मैहर और सतना स्टेशनों पर कई अन्य ट्रेनों को घंटों रोकना पड़ा। रेलवे प्रशासन ने जबलपुर डिपो स्तर पर इस लापरवाही की तकनीकी जांच शुरू कर दी है।
+                        </p>
+                        <div class="text-xs opacity-75 font-medium">स्रोत: नईदुनिया सतना</div>
+                    </div>
+
+                    <div class="news-item-card satna space-y-1.5">
+                        <h3 class="font-bold text-lg" style="color: var(--text-primary);">3. रेलवे के सीएंडडब्ल्यू (C&amp;W) यार्ड में चोरी का खुलासा</h3>
+                        <p class="text-sm sm:text-base leading-relaxed">
+                            3 और 4 दिसंबर की दरम्यानी रात अज्ञात चोरों ने सतना के कैरेज एंड वैगन (C&amp;W) स्टोर की एस्बेस्टस और सीमेंट की छत काटकर अंदर रखे लगभग 390 किलोग्राम (13 बंडल) तांबे के तार (कॉपर वायर) चुरा लिए थे, जिनकी कीमत करीब 4 लाख रुपये है। सीसीटीवी फुटेज और मुखबिरों की मदद से आरपीएफ (RPF) ने कार्रवाई करते हुए छह आरोपियों को गिरफ्तार कर चोरी का माल बरामद कर लिया है। जांच में सामने आया कि इस चोरी का मास्टरमाइंड रेलवे के ही एक ठेकेदार का कर्मचारी है, जबकि गिरोह के दो अन्य सदस्य अभी फरार हैं।
+                        </p>
+                        <div class="text-xs opacity-75 font-medium">स्रोत: दैनिक भास्कर सतना | नईदुनिया सतना</div>
+                    </div>
+
+                    <div class="news-item-card satna space-y-1.5">
+                        <h3 class="font-bold text-lg" style="color: var(--text-primary);">4. पन्ना टाइगर कॉरिडोर में खनन पर प्रतिबंध</h3>
+                        <p class="text-sm sm:text-base leading-relaxed">
+                            वन्यजीव संरक्षण को ध्यान में रखते हुए प्रशासन और वन विभाग ने सतना जिले से गुजरने वाले पन्ना टाइगर कॉरिडोर के संवेदनशील इलाकों में नई खदानों की खुदाई पर सख्त रोक लगा दी है। बाघों की सुरक्षित आवाजाही सुनिश्चित करने के लिए खनन गतिविधियों की निगरानी बढ़ा दी गई है।
+                        </p>
+                        <div class="text-xs opacity-75 font-medium">स्रोत: नईदुनिया सतना</div>
+                    </div>
+
+                    <div class="news-item-card satna space-y-1.5">
+                        <h3 class="font-bold text-lg" style="color: var(--text-primary);">5. नागौद बस-डंपर हादसे के बाद प्रशासनिक कार्रवाई और मौसम</h3>
+                        <p class="text-sm sm:text-base leading-relaxed">
+                            राष्ट्रीय राजमार्ग-39 पर नागौद के पास हुए भीषण सड़क हादसे (जिसमें 27 लोगों की मृत्यु हुई थी) की जांच के तहत परिवहन विभाग ने लापरवाही बरतने वाले नौ वाहन फिटनेस सेंटरों को निलंबित कर दिया है। गंभीर रूप से घायल दो मरीजों को बेहतर इलाज के लिए एयरलिफ्ट कर भोपाल भेजा गया है। इसके अतिरिक्त, सतना में न्यूनतम तापमान गिरकर 10°C तक पहुंच गया है, जिससे जिले में ठंड बढ़ गई है।
+                        </p>
+                        <div class="text-xs opacity-75 font-medium">स्रोत: नईदुनिया सतना</div>
+                    </div>
+                </section>
+
+                <!-- Google AdSense Responsive Unit -->
+                <div class="p-4 rounded-2xl border text-center" style="border-color: var(--glass-border); background: rgba(148, 163, 184, 0.06);">
+                    <div class="text-[11px] uppercase tracking-widest opacity-60 mb-2">Advertisement</div>
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-9351361840615541"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                </div>
+
+                <div class="pt-4 border-t" style="border-color: var(--glass-border);">
+                    <a href="../news.html" class="btn-outline">
+                        <i class="fas fa-arrow-left"></i> सभी खबरें देखें (Back to News)
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="text-sm">© 2026 MAHSUA. All Rights Reserved.</p>
+            <div class="flex flex-wrap justify-center gap-4 mt-4 text-xs">
+                <a href="../index.html" class="hover:underline">Home</a> <span>•</span>
+                <a href="../jobs.html" class="hover:underline">Jobs</a> <span>•</span>
+                <a href="../news.html" class="hover:underline">News</a> <span>•</span>
+                <a href="../index.html#about" class="hover:underline">About</a> <span>•</span>
+                <a href="../index.html#contact" class="hover:underline">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function initTheme() {
+            const saved = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-mode', saved);
+            const toggleBtn = document.getElementById('darkModeToggleBtn');
+            if (toggleBtn) toggleBtn.innerText = saved === 'light' ? '🌙 Dark' : '☀️ Light';
+        }
+        function toggleDarkMode() {
+            const current = document.body.getAttribute('data-mode');
+            const newMode = current === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-mode', newMode);
+            localStorage.setItem('theme', newMode);
+            const btn = document.getElementById('darkModeToggleBtn');
+            if (btn) btn.innerText = newMode === 'light' ? '🌙 Dark' : '☀️ Light';
+        }
+        document.getElementById('darkModeToggleBtn')?.addEventListener('click', toggleDarkMode);
+        initTheme();
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            if (height > 0) {
+                document.getElementById('scrollProgressBar').style.width = ((winScroll / height) * 100) + '%';
+            }
+        });
+        window.toggleMobileMenu = function() {
+            document.getElementById('navMenu').classList.toggle('show');
+        }
+    </script>
+
+    <!-- Floating WhatsApp Channel Button -->
+    <style>
+        .wa-float-btn {
+            position: fixed; bottom: 22px; right: 22px; z-index: 999;
+            display: inline-flex; align-items: center; gap: 10px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: #ffffff; text-decoration: none; font-weight: 700;
+            font-size: 0.92rem; padding: 12px 18px; border-radius: 9999px;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .wa-float-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(37, 211, 102, 0.55); }
+        @media (max-width: 600px) {
+            .wa-float-btn { bottom: 16px; right: 16px; padding: 10px 14px; font-size: 0.84rem; }
+        }
+    </style>
+    <a href="https://whatsapp.com/channel/0029VbAvjmB6BIEpZYetn73c" target="_blank" rel="noopener noreferrer" class="wa-float-btn" aria-label="Follow Mahsua WhatsApp Channel for Daily Updates">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10-9.969-10zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .578.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.609.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+        </svg>
+        <span>Follow Updates</span>
+    </a>
+</body>
+</html>
