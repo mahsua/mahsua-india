@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /jobs/mp_state_job_template.html
+
+Sitemap: https://mahsua.com/sitemap.xml
