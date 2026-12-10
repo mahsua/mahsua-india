@@ -129,6 +129,111 @@
             .nav-links.show { display: flex; }
         }
     </style>
+    <!-- SEO Meta Tags -->
+    <meta name="keywords" content="Rewa News Today, Satna News Today, Vindhya News, रीवा ताजा खबरें, सतना ताजा खबरें, MAHSUA News">
+    <meta name="author" content="MAHSUA">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://mahsua.com/news/subah_ki_taja_khabre_rewa_satna.html">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="MAHSUA News">
+    <meta property="og:title" content="सुबह की ताजा खबरें: रीवा | सतना | MAHSUA News">
+    <meta property="og:description" content="रीवा और सतना की आज की प्रमुख ताजा खबरें — कानून-व्यवस्था, प्रशासन, रेलवे, स्लीमनाबाद टनल और मौसम बुलेटिन।">
+    <meta property="og:url" content="https://mahsua.com/news/subah_ki_taja_khabre_rewa_satna.html">
+    <meta property="og:image" content="https://mahsua.com/assets/mahusa%20logo.png">
+    <meta property="og:locale" content="hi_IN">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="सुबह की ताजा खबरें: रीवा | सतना | MAHSUA News">
+    <meta name="twitter:description" content="रीवा और सतना की आज की प्रमुख ताजा खबरें — कानून-व्यवस्था, प्रशासन, रेलवे, स्लीमनाबाद टनल और मौसम बुलेटिन।">
+    <meta name="twitter:image" content="https://mahsua.com/assets/mahusa%20logo.png">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "सुबह की ताजा खबरें: रीवा | सतना",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": {
+        "@type": "Organization",
+        "name": "MAHSUA News"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MAHSUA",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mahsua.com/assets/mahusa%20logo.png"
+        }
+      },
+      "mainEntityOfPage": "https://mahsua.com/news/subah_ki_taja_khabre_rewa_satna.html"
+    }
+    </script>
+    <!-- Custom Cursor: Smooth Comet / Sparkle Trail -->
+    <style id="mahsua-comet-cursor-style">
+        @media (pointer: fine) {
+            *, *::before, *::after {
+                cursor: none !important;
+            }
+        }
+        @media (pointer: coarse), (hover: none) {
+            #cursor-dot, .comet-trail, .sparkle-particle {
+                display: none !important;
+            }
+        }
+        #cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #ffffff 20%, #ec489a 75%);
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(236, 72, 154, 0.85), 0 0 24px rgba(59, 130, 246, 0.45);
+            pointer-events: none;
+            z-index: 10002;
+            opacity: 0;
+            transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1), height 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+            will-change: transform;
+        }
+        #cursor-dot.hover {
+            width: 18px;
+            height: 18px;
+            background: radial-gradient(circle, #ffffff 25%, #22c55e 75%);
+            box-shadow: 0 0 16px rgba(34, 197, 94, 0.9), 0 0 30px rgba(236, 72, 154, 0.5);
+        }
+        #cursor-dot.click {
+            width: 7px;
+            height: 7px;
+        }
+        .comet-trail {
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10001;
+            opacity: 0;
+            filter: blur(0.4px);
+            will-change: transform;
+            transition: opacity 0.22s ease;
+        }
+        .sparkle-particle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            will-change: transform, opacity;
+        }
+    </style>
 </head>
 <body data-mode="light">
     <div id="scrollProgressBar"></div>
@@ -373,5 +478,129 @@
         </svg>
         <span>Follow Updates</span>
     </a>
+    <!-- Custom Cursor: Smooth Comet / Sparkle Trail -->
+    <div id="cursor-dot"></div>
+    <div id="comet-trail-container" aria-hidden="true"></div>
+    <script id="mahsua-comet-cursor-script">
+        (() => {
+            const cursorDot = document.getElementById('cursor-dot');
+            const trailContainer = document.getElementById('comet-trail-container');
+            const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+            if (!isFinePointer || !cursorDot || !trailContainer) return;
+
+            const TRAIL_COUNT = 12;
+            const trailColors = [
+                '#ec489a', '#eb4fa2', '#de57b2', '#c860c4',
+                '#ae69d4', '#9272e2', '#767bec', '#5a82f4',
+                '#438cf6', '#339bb8', '#29b088', '#22c55e'
+            ];
+            const trailNodes = [];
+            let mouseX = -100, mouseY = -100;
+            let dotX = -100, dotY = -100;
+            let cursorVisible = false;
+            let lastTime = performance.now();
+
+            for (let i = 0; i < TRAIL_COUNT; i++) {
+                const node = document.createElement('div');
+                node.className = 'comet-trail';
+                const size = Math.max(2.5, 9 - i * 0.55);
+                node.style.width = `${size}px`;
+                node.style.height = `${size}px`;
+                node.style.background = trailColors[i % trailColors.length];
+                node.style.boxShadow = `0 0 ${Math.max(3, 10 - i * 0.6)}px ${trailColors[i % trailColors.length]}`;
+                trailContainer.appendChild(node);
+                trailNodes.push({ el: node, x: -100, y: -100 });
+            }
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                if (!cursorVisible) {
+                    cursorVisible = true;
+                    dotX = mouseX;
+                    dotY = mouseY;
+                    cursorDot.style.opacity = '1';
+                    trailNodes.forEach((n, idx) => {
+                        n.x = mouseX;
+                        n.y = mouseY;
+                        n.el.style.opacity = String(Math.max(0.12, 0.72 - idx * 0.055));
+                    });
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                cursorVisible = false;
+                cursorDot.style.opacity = '0';
+                trailNodes.forEach(n => { n.el.style.opacity = '0'; });
+            });
+
+            function animateComet(now) {
+                const dt = Math.min(0.05, (now - lastTime) / 1000);
+                lastTime = now;
+
+                if (cursorVisible) {
+                    const headEase = 1 - Math.exp(-42 * dt);
+                    dotX += (mouseX - dotX) * headEase;
+                    dotY += (mouseY - dotY) * headEase;
+                    cursorDot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate(-50%, -50%)`;
+
+                    let targetX = dotX;
+                    let targetY = dotY;
+                    for (let i = 0; i < trailNodes.length; i++) {
+                        const node = trailNodes[i];
+                        const speed = Math.max(16, 30 - i * 1.1);
+                        const ease = 1 - Math.exp(-speed * dt);
+                        node.x += (targetX - node.x) * ease;
+                        node.y += (targetY - node.y) * ease;
+                        node.el.style.transform = `translate3d(${node.x}px, ${node.y}px, 0) translate(-50%, -50%)`;
+                        targetX = node.x;
+                        targetY = node.y;
+                    }
+                }
+                requestAnimationFrame(animateComet);
+            }
+            requestAnimationFrame(animateComet);
+
+            function spawnSparkles(x, y) {
+                const count = 6;
+                for (let i = 0; i < count; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'sparkle-particle';
+                    const color = trailColors[(i * 2) % trailColors.length];
+                    p.style.background = color;
+                    p.style.boxShadow = `0 0 8px ${color}`;
+                    document.body.appendChild(p);
+
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                    const dist = 18 + Math.random() * 18;
+                    const tx = x + Math.cos(angle) * dist;
+                    const ty = y + Math.sin(angle) * dist;
+
+                    p.animate([
+                        { transform: `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(1)`, opacity: 1 },
+                        { transform: `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%) scale(0.2)`, opacity: 0 }
+                    ], {
+                        duration: 420,
+                        easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+                    }).onfinish = () => p.remove();
+                }
+            }
+
+            document.addEventListener('mousedown', (e) => {
+                cursorDot.classList.add('click');
+                spawnSparkles(e.clientX, e.clientY);
+            });
+            document.addEventListener('mouseup', () => cursorDot.classList.remove('click'));
+
+            const interactiveSelector = 'a, button, input, textarea, select, [role="button"], .product-card';
+            document.addEventListener('mouseover', (e) => {
+                if (e.target.closest(interactiveSelector)) cursorDot.classList.add('hover');
+            });
+            document.addEventListener('mouseout', (e) => {
+                if (e.target.closest(interactiveSelector)) cursorDot.classList.remove('hover');
+            });
+        })();
+    </script>
 </body>
 </html>
