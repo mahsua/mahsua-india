@@ -493,7 +493,6 @@
         </svg>
         <span>Follow Updates</span>
     </a>
-
     <!-- Custom Cursor: Smooth Comet / Sparkle Trail -->
     <div id="cursor-dot"></div>
     <div id="comet-trail-container" aria-hidden="true"></div>
@@ -609,12 +608,14 @@
             });
             document.addEventListener('mouseup', () => cursorDot.classList.remove('click'));
 
-            const interactiveSelector = 'a, button, input, textarea, select, [role="button"], .product-card';
+            const interactiveSelector = 'a, button, input, textarea, select, [role="button"], .product-card, .news-card, .job-card';
             document.addEventListener('mouseover', (e) => {
-                if (e.target.closest(interactiveSelector)) cursorDot.classList.add('hover');
+                cursorDot.classList.toggle('hover', Boolean(e.target && e.target.closest(interactiveSelector)));
             });
             document.addEventListener('mouseout', (e) => {
-                if (e.target.closest(interactiveSelector)) cursorDot.classList.remove('hover');
+                if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest(interactiveSelector)) {
+                    cursorDot.classList.remove('hover');
+                }
             });
         })();
     </script>

@@ -80,7 +80,7 @@
             color: var(--text-secondary);
             transition: background 0.3s ease, color 0.2s ease;
             overflow-x: hidden;
-            cursor: none;
+            
         }
 
         /* Glass Grid Pattern */
@@ -391,30 +391,7 @@
             text-align: center;
         }
 
-        /* Custom Cursor */
-        #cursor-dot {
-            position: fixed;
-            width: 8px;
-            height: 8px;
-            background: #ec489a;
-            border-radius: 50%;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            z-index: 10000;
-        }
-        #cursor-outline {
-            position: fixed;
-            width: 32px;
-            height: 32px;
-            border: 2px solid #3b82f6;
-            border-radius: 50%;
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            transition: width 0.2s, height 0.2s, border-color 0.2s;
-            z-index: 9999;
-        }
-        #cursor-outline.click { width: 48px; height: 48px; border-color: #ec489a; }
-        #cursor-outline.hover { border-color: #22c55e; background: rgba(34, 197, 94, 0.1); }
+
 
         /* Animations */
         @keyframes riseIn {
@@ -481,11 +458,140 @@
             }
         }
     </style>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="MAHSUA is a women-led technology and digital services ecosystem organizing the world's information through Mahsua Technology, Games, Web Apps, Result Portal, Education, and Digital India + CSC.">
+    <meta name="keywords" content="MAHSUA, Mahsua India, Mahsua Singapore, Mahsua Technology, Mahsua Games, Mahsua Web Apps, Mahsua Result Portal, Mahsua Education, Mahsua Digital India, CSC Rewa">
+    <meta name="author" content="MAHSUA">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://mahsua.com/">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MAHSUA">
+    <meta property="og:title" content="MAHSUA | Organizing the world's information">
+    <meta property="og:description" content="MAHSUA is a women-led technology and digital services ecosystem organizing the world's information through Mahsua Technology, Games, Web Apps, Result Portal, Education, and Digital India + CSC.">
+    <meta property="og:url" content="https://mahsua.com/">
+    <meta property="og:image" content="https://mahsua.com/assets/mahusa%20logo.png">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MAHSUA | Organizing the world's information">
+    <meta name="twitter:description" content="MAHSUA is a women-led technology and digital services ecosystem organizing the world's information through Mahsua Technology, Games, Web Apps, Result Portal, Education, and Digital India + CSC.">
+    <meta name="twitter:image" content="https://mahsua.com/assets/mahusa%20logo.png">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://mahsua.com/#organization",
+          "name": "MAHSUA",
+          "url": "https://mahsua.com/",
+          "logo": "https://mahsua.com/assets/mahusa%20logo.png",
+          "description": "Women-led technology and digital services ecosystem organizing the world's information and making it universally accessible and useful.",
+          "location": [
+            {
+              "@type": "Place",
+              "name": "MAHSUA INDIA",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Rewa",
+                "addressRegion": "Madhya Pradesh",
+                "postalCode": "486114",
+                "addressCountry": "IN"
+              }
+            },
+            {
+              "@type": "Place",
+              "name": "MAHSUA SINGAPORE",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "244 South Bridge Rd",
+                "postalCode": "058793",
+                "addressCountry": "SG"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://mahsua.com/#website",
+          "url": "https://mahsua.com/",
+          "name": "MAHSUA",
+          "publisher": {
+            "@id": "https://mahsua.com/#organization"
+          }
+        }
+      ]
+    }
+    </script>
+    <!-- Custom Cursor: Smooth Comet / Sparkle Trail -->
+    <style id="mahsua-comet-cursor-style">
+        @media (pointer: fine) {
+            *, *::before, *::after {
+                cursor: none !important;
+            }
+        }
+        @media (pointer: coarse), (hover: none) {
+            #cursor-dot, .comet-trail, .sparkle-particle {
+                display: none !important;
+            }
+        }
+        #cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #ffffff 20%, #ec489a 75%);
+            border-radius: 50%;
+            box-shadow: 0 0 12px rgba(236, 72, 154, 0.85), 0 0 24px rgba(59, 130, 246, 0.45);
+            pointer-events: none;
+            z-index: 10002;
+            opacity: 0;
+            transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1), height 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+            will-change: transform;
+        }
+        #cursor-dot.hover {
+            width: 18px;
+            height: 18px;
+            background: radial-gradient(circle, #ffffff 25%, #22c55e 75%);
+            box-shadow: 0 0 16px rgba(34, 197, 94, 0.9), 0 0 30px rgba(236, 72, 154, 0.5);
+        }
+        #cursor-dot.click {
+            width: 7px;
+            height: 7px;
+        }
+        .comet-trail {
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10001;
+            opacity: 0;
+            filter: blur(0.4px);
+            will-change: transform;
+            transition: opacity 0.22s ease;
+        }
+        .sparkle-particle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            will-change: transform, opacity;
+        }
+    </style>
 </head>
 <body data-mode="dark">
     <div id="scrollProgressBar"></div>
-    <div id="cursor-dot"></div>
-    <div id="cursor-outline"></div>
     <div id="toastMessage" class="message-toast"></div>
 
     <header>
@@ -578,7 +684,7 @@
                     <div class="product-card-content">
                         <h3>Mahsua Digital India + CSC</h3>
                         <p class="text-sm opacity-80">One-stop solution for government, financial & digital services.</p>
-                        <a href="https://digitalseva.mahsua.com" target="_blank" class="product-link"><i class="fas fa-arrow-right"></i></a>
+                        <a href="./mahsua-digital/index.html" target="_blank" class="product-link"><i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -725,28 +831,7 @@
             document.getElementById('navMenu').classList.toggle('show');
         }
 
-        // Custom Cursor
-        const cursorDot = document.getElementById('cursor-dot');
-        const cursorOutline = document.getElementById('cursor-outline');
-        let mouseX = 0, mouseY = 0, outlineX = 0, outlineY = 0;
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
-        });
-        function animateOutline() {
-            outlineX += (mouseX - outlineX) * 0.15;
-            outlineY += (mouseY - outlineY) * 0.15;
-            cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px)`;
-            requestAnimationFrame(animateOutline);
-        }
-        animateOutline();
-        document.addEventListener('mousedown', () => cursorOutline.classList.add('click'));
-        document.addEventListener('mouseup', () => cursorOutline.classList.remove('click'));
-        document.querySelectorAll('a, button').forEach(el => {
-            el.addEventListener('mouseenter', () => cursorOutline.classList.add('hover'));
-            el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hover'));
-        });
+
 
         // Contact Form WhatsApp
         const contactForm = document.getElementById('contactForm');
@@ -784,47 +869,131 @@
         }, { threshold: 0.1 });
         document.querySelectorAll('.animate-rise').forEach(el => observer.observe(el));
     </script>
+    <!-- Custom Cursor: Smooth Comet / Sparkle Trail -->
+    <div id="cursor-dot"></div>
+    <div id="comet-trail-container" aria-hidden="true"></div>
+    <script id="mahsua-comet-cursor-script">
+        (() => {
+            const cursorDot = document.getElementById('cursor-dot');
+            const trailContainer = document.getElementById('comet-trail-container');
+            const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-    <!-- Floating WhatsApp Channel Button -->
-    <style>
-        .wa-float-btn {
-            position: fixed;
-            bottom: 22px;
-            right: 22px;
-            z-index: 999;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #25D366, #128C7E);
-            color: #ffffff;
-            text-decoration: none;
-            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-weight: 700;
-            font-size: 0.92rem;
-            padding: 12px 18px;
-            border-radius: 9999px;
-            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .wa-float-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.55);
-        }
-        @media (max-width: 600px) {
-            .wa-float-btn {
-                bottom: 16px;
-                right: 16px;
-                padding: 10px 14px;
-                font-size: 0.84rem;
+            if (!isFinePointer || !cursorDot || !trailContainer) return;
+
+            const TRAIL_COUNT = 12;
+            const trailColors = [
+                '#ec489a', '#eb4fa2', '#de57b2', '#c860c4',
+                '#ae69d4', '#9272e2', '#767bec', '#5a82f4',
+                '#438cf6', '#339bb8', '#29b088', '#22c55e'
+            ];
+            const trailNodes = [];
+            let mouseX = -100, mouseY = -100;
+            let dotX = -100, dotY = -100;
+            let cursorVisible = false;
+            let lastTime = performance.now();
+
+            for (let i = 0; i < TRAIL_COUNT; i++) {
+                const node = document.createElement('div');
+                node.className = 'comet-trail';
+                const size = Math.max(2.5, 9 - i * 0.55);
+                node.style.width = `${size}px`;
+                node.style.height = `${size}px`;
+                node.style.background = trailColors[i % trailColors.length];
+                node.style.boxShadow = `0 0 ${Math.max(3, 10 - i * 0.6)}px ${trailColors[i % trailColors.length]}`;
+                trailContainer.appendChild(node);
+                trailNodes.push({ el: node, x: -100, y: -100 });
             }
-        }
-    </style>
-    <a href="https://whatsapp.com/channel/0029VbAvjmB6BIEpZYetn73c" target="_blank" rel="noopener noreferrer" class="wa-float-btn" aria-label="Follow Mahsua WhatsApp Channel for Daily Updates">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10-9.969-10zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .578.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.609.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
-        </svg>
-        <span>Follow Updates</span>
-    </a>
 
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                if (!cursorVisible) {
+                    cursorVisible = true;
+                    dotX = mouseX;
+                    dotY = mouseY;
+                    cursorDot.style.opacity = '1';
+                    trailNodes.forEach((n, idx) => {
+                        n.x = mouseX;
+                        n.y = mouseY;
+                        n.el.style.opacity = String(Math.max(0.12, 0.72 - idx * 0.055));
+                    });
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                cursorVisible = false;
+                cursorDot.style.opacity = '0';
+                trailNodes.forEach(n => { n.el.style.opacity = '0'; });
+            });
+
+            function animateComet(now) {
+                const dt = Math.min(0.05, (now - lastTime) / 1000);
+                lastTime = now;
+
+                if (cursorVisible) {
+                    const headEase = 1 - Math.exp(-42 * dt);
+                    dotX += (mouseX - dotX) * headEase;
+                    dotY += (mouseY - dotY) * headEase;
+                    cursorDot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate(-50%, -50%)`;
+
+                    let targetX = dotX;
+                    let targetY = dotY;
+                    for (let i = 0; i < trailNodes.length; i++) {
+                        const node = trailNodes[i];
+                        const speed = Math.max(16, 30 - i * 1.1);
+                        const ease = 1 - Math.exp(-speed * dt);
+                        node.x += (targetX - node.x) * ease;
+                        node.y += (targetY - node.y) * ease;
+                        node.el.style.transform = `translate3d(${node.x}px, ${node.y}px, 0) translate(-50%, -50%)`;
+                        targetX = node.x;
+                        targetY = node.y;
+                    }
+                }
+                requestAnimationFrame(animateComet);
+            }
+            requestAnimationFrame(animateComet);
+
+            function spawnSparkles(x, y) {
+                const count = 6;
+                for (let i = 0; i < count; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'sparkle-particle';
+                    const color = trailColors[(i * 2) % trailColors.length];
+                    p.style.background = color;
+                    p.style.boxShadow = `0 0 8px ${color}`;
+                    document.body.appendChild(p);
+
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                    const dist = 18 + Math.random() * 18;
+                    const tx = x + Math.cos(angle) * dist;
+                    const ty = y + Math.sin(angle) * dist;
+
+                    p.animate([
+                        { transform: `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(1)`, opacity: 1 },
+                        { transform: `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%) scale(0.2)`, opacity: 0 }
+                    ], {
+                        duration: 420,
+                        easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+                    }).onfinish = () => p.remove();
+                }
+            }
+
+            document.addEventListener('mousedown', (e) => {
+                cursorDot.classList.add('click');
+                spawnSparkles(e.clientX, e.clientY);
+            });
+            document.addEventListener('mouseup', () => cursorDot.classList.remove('click'));
+
+            const interactiveSelector = 'a, button, input, textarea, select, [role="button"], .product-card, .news-card, .job-card';
+            document.addEventListener('mouseover', (e) => {
+                cursorDot.classList.toggle('hover', Boolean(e.target && e.target.closest(interactiveSelector)));
+            });
+            document.addEventListener('mouseout', (e) => {
+                if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest(interactiveSelector)) {
+                    cursorDot.classList.remove('hover');
+                }
+            });
+        })();
+    </script>
 </body>
 </html>
