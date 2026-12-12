@@ -31,52 +31,10 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mahsua.com/jobs/airforce_job_update.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mahsua.com/jobs/army_job_update.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mahsua.com/jobs/railway_job_update.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mahsua.com/jobs/ssc_job_update.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://mahsua.com/news/subah_ki_taja_khabre_rewa_satna.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://mahsua.com/news/daily_incident_update.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mahsua.com/news/govt_scheme_update.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mahsua.com/news/news_overview_update.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mahsua.com/news/subah_ki_taja_khabre_rewa_satna_10_dec_2026.html</loc>
@@ -87,6 +45,12 @@
   <url>
     <loc>https://mahsua.com/news/subah_ki_taja_khabre_rewa_satna_11_dec_2026.html</loc>
     <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mahsua.com/news/subah_ki_taja_khabre_rewa_satna_12_dec_2026.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
