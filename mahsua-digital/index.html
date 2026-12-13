@@ -310,7 +310,7 @@
           <button onclick="navigateTo('online')" id="link-online" class="nav-link text-xs font-bold uppercase tracking-wider">Online</button>
           <button onclick="navigateTo('printing')" id="link-printing" class="nav-link text-xs font-bold uppercase tracking-wider">Printing</button>
           <button onclick="navigateTo('studio')" id="link-studio" class="nav-link text-xs font-bold uppercase tracking-wider">Studio</button>
-          <button onclick="navigateTo('retail')" id="link-retail" class="nav-link text-xs font-bold uppercase tracking-wider">Products</button>
+          <button onclick="window.location.href='./mahsua-mart.html'" id="link-retail" class="nav-link text-xs font-bold uppercase tracking-wider">Products</button>
       </div>
 
       <div class="flex items-center gap-2">
@@ -329,7 +329,7 @@
         <button onclick="navigateTo('online'); toggleMobileMenu()" id="m-link-online" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-indigo-50">Online</button>
         <button onclick="navigateTo('printing'); toggleMobileMenu()" id="m-link-printing" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-indigo-50">Printing</button>
         <button onclick="navigateTo('studio'); toggleMobileMenu()" id="m-link-studio" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-indigo-50">Studio</button>
-        <button onclick="navigateTo('retail'); toggleMobileMenu()" id="m-link-retail" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-indigo-50">Products</button>
+        <button onclick="window.location.href='./mahsua-mart.html'" id="m-link-retail" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-indigo-50">Products</button>
         <button onclick="goToContact(); toggleMobileMenu()" id="m-topCta" class="block w-full text-center px-4 py-3 rounded-xl text-sm font-bold text-white mt-2" style="background:#ec4899;">Visit Us</button>
      </div>
     </div>
@@ -693,7 +693,7 @@
                                         <i data-lucide="camera" class="mb-4 text-green-600 w-7 h-7"></i>
                                         <h3 class="font-bold text-base sm:text-lg">${t.nav.studio}</h3>
                                     </div>
-                                    <div onclick="navigateTo('retail')" class="rounded-3xl p-6 border cursor-pointer hover:bg-indigo-50 transition mt-6" style="border-color:rgba(99, 102, 241, 0.2);">
+                                    <div onclick="window.location.href='./mahsua-mart.html'" class="rounded-3xl p-6 border cursor-pointer hover:bg-indigo-50 transition mt-6" style="border-color:rgba(99, 102, 241, 0.2);">
                                         <i data-lucide="shopping-bag" class="mb-4 text-indigo-600 w-7 h-7"></i>
                                         <h3 class="font-bold text-base sm:text-lg">${t.nav.retail}</h3>
                                     </div>
@@ -846,7 +846,8 @@
     function initApp() {
         const savedLang = localStorage.getItem('mahsua_lang');
         const initialHash = window.location.hash.replace('#', '');
-        if (['home', 'online', 'printing', 'studio', 'retail'].includes(initialHash)) {
+        if (initialHash === 'retail') { window.location.replace('./mahsua-mart.html'); }
+        if (['home', 'online', 'printing', 'studio'].includes(initialHash)) {
             currentPage = initialHash;
         }
 
