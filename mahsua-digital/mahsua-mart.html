@@ -702,7 +702,7 @@
     <!-- Top Header -->
     <header class="glass-header sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
-            <a href="./index.html" class="flex items-center gap-2 shrink-0">
+            <a href="https://mahsua.com/mahsua-digital/mahsua-mart.html" class="flex items-center gap-2 shrink-0">
                 <img src="../favicon.png" alt="MAHSUA MART Logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg object-cover">
                 <div>
                     <span class="font-extrabold text-base sm:text-lg tracking-tight gradient-text block leading-none">MAHSUA MART</span>
@@ -1568,11 +1568,6 @@
                 cb.checked = selectedCategories.includes(cb.value);
             });
             applyFilters();
-            const urlProdId = parseInt(new URLSearchParams(window.location.search).get('product'), 10);
-            if (urlProdId) {
-                const targetProd = products.find(item => item.id === urlProdId);
-                if (targetProd) openProductModal(targetProd);
-            }
         }
 
         function toggleCategoryCheckbox(cb) {
@@ -1586,21 +1581,11 @@
                 btn.classList.toggle('active', (selectedCategories.length === 0 && c === 'ALL') || (selectedCategories.length === 1 && selectedCategories[0] === c));
             });
             applyFilters();
-            const urlProdId = parseInt(new URLSearchParams(window.location.search).get('product'), 10);
-            if (urlProdId) {
-                const targetProd = products.find(item => item.id === urlProdId);
-                if (targetProd) openProductModal(targetProd);
-            }
         }
 
         function setPriceFilter(val) {
             selectedPrice = val;
             applyFilters();
-            const urlProdId = parseInt(new URLSearchParams(window.location.search).get('product'), 10);
-            if (urlProdId) {
-                const targetProd = products.find(item => item.id === urlProdId);
-                if (targetProd) openProductModal(targetProd);
-            }
         }
 
         function setSort(val) {
@@ -1608,11 +1593,6 @@
             const ds = document.getElementById('desktopSort');
             if (ds) ds.value = val;
             applyFilters();
-            const urlProdId = parseInt(new URLSearchParams(window.location.search).get('product'), 10);
-            if (urlProdId) {
-                const targetProd = products.find(item => item.id === urlProdId);
-                if (targetProd) openProductModal(targetProd);
-            }
         }
 
         function clearSearch() {
