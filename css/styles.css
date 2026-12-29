@@ -12,8 +12,7 @@
  *
  */
 
-/* Load Tailwind CSS from CDN for styling */
-@import url('https://cdn.tailwindcss.com');
+/* Note: Tailwind Play CDN is a JS script and must be loaded via <script src="https://cdn.tailwindcss.com"></script> in HTML (not CSS @import). */
 
 /* Use the Inter font from Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');

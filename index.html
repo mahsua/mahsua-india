@@ -592,7 +592,7 @@
         }
     </style>
 </head>
-<body data-mode="dark">
+<body data-mode="light">
     <div id="scrollProgressBar"></div>
     <div id="toastMessage" class="message-toast"></div>
 
@@ -611,7 +611,7 @@
                     <li><a href="#offices">Our Offices</a></li>
                     <li><a href="#contact">Contact</a></li>
                     <li><a href="https://mbill.mahsua.com/" target="_blank" class="theme-toggle" style="text-decoration: none; display: inline-block;"><i class="fas fa-user-shield"></i> Admin</a></li>
-                    <li><button class="theme-toggle" id="darkModeToggleBtn">☀️ Light</button></li>
+                    <li><button class="theme-toggle" id="darkModeToggleBtn">🌙 Dark</button></li>
                 </ul>
             </nav>
         </div>
@@ -688,7 +688,7 @@
         <section id="about" class="container py-16">
             <div class="glass-card p-8 md:p-10 text-center max-w-4xl mx-auto animate-rise delay-1">
                 <h2 class="text-3xl font-bold mb-4 gradient-heading">About MAHSUA</h2>
-                <p class="text-white-600 dark:text-gray-300 leading-relaxed">
+                <p class="leading-relaxed" style="color: var(--text-secondary);">
                     Founded with the vision of creating accessible solutions for everyone, we combine creativity with technology to bring ideas to life. We are proud to be women-led, focusing on delivering reliable, practical, and human-centered solutions across diverse industries. Whether it’s helping a business establish its digital presence, enabling students with open learning, or publishing insightful knowledge resources, MAHSUA stands as a trusted partner for progress.
                 </p>
                 <p class="text-lg font-bold mt-6" style="color: var(--accent-pink);">
@@ -779,7 +779,7 @@
 
     <footer>
         <div class="container">
-            <p class="text-sm">© 2025 MAHSUA. All Rights Reserved.</p>
+            <p class="text-sm">© 2026 MAHSUA. All Rights Reserved.</p>
             <div class="flex flex-wrap justify-center gap-4 mt-4 text-xs">
                 <a href="./jobs.html" class="hover:underline">Jobs</a> <span>•</span>
                 <a href="./news.html" class="hover:underline">News</a> <span>•</span>
@@ -799,7 +799,7 @@
             const saved = localStorage.getItem('theme') || 'light';
             document.body.setAttribute('data-mode', saved);
             const toggleBtn = document.getElementById('darkModeToggleBtn');
-            if(toggleBtn) toggleBtn.innerText = saved === 'light' ? '☀️ Light' : '🌙 Dark';
+            if(toggleBtn) toggleBtn.innerText = saved === 'light' ? '🌙 Dark' : '☀️ Light';
         }
         function toggleDarkMode() {
             const current = document.body.getAttribute('data-mode');
@@ -807,7 +807,7 @@
             document.body.setAttribute('data-mode', newMode);
             localStorage.setItem('theme', newMode);
             const btn = document.getElementById('darkModeToggleBtn');
-            if(btn) btn.innerText = newMode === 'dark' ? '☀️ Light' : '🌙 Dark';
+            if(btn) btn.innerText = newMode === 'light' ? '🌙 Dark' : '☀️ Light';
         }
         document.getElementById('darkModeToggleBtn')?.addEventListener('click', toggleDarkMode);
         initTheme();
@@ -846,7 +846,7 @@
                 showToast('Please fill all required fields.');
                 return;
             }
-            const waMsg = `Hello MAHSUA Team,%0A%0AI am ${fullName} (${email}), my phone number is ${phone}. My query is regarding: ${subject}.%0A%0AMessage: ${message}`;
+            const waMsg = `Hello MAHSUA Team,\n\nI am ${fullName} (${email}), my phone number is ${phone}. My query is regarding: ${subject}.\n\nMessage: ${message}`;
             window.open(`https://wa.me/919752107808?text=${encodeURIComponent(waMsg)}`, '_blank');
             showToast('Redirecting to WhatsApp...');
             contactForm.reset();

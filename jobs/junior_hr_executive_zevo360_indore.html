@@ -617,9 +617,8 @@
                 <a href="../index.html" class="hover:underline">Home</a> <span>•</span>
                 <a href="../jobs.html" class="hover:underline">Jobs</a> <span>•</span>
                 <a href="../news.html" class="hover:underline">News</a> <span>•</span>
-                <a href="../privacy-policy.html" class="hover:underline">Privacy Policy</a> <span>•</span>
-                <a href="../terms.html" class="hover:underline">Terms</a> <span>•</span>
-                <a href="../disclaimer.html" class="hover:underline">Disclaimer</a>
+                <a href="https://technology.mahsua.com/pages/privacy-policy.html" class="hover:underline">Privacy</a> <span>•</span>
+                <a href="https://technology.mahsua.com/pages/terms-and-condition.html" class="hover:underline">Terms and Conditions</a>
             </div>
         </div>
     </footer>
@@ -627,7 +626,7 @@
     <script>
         const themeToggle = document.getElementById('themeToggle');
         const root = document.documentElement;
-        if (localStorage.getItem('mahsua_theme') === 'dark') {
+        if ((localStorage.getItem('theme') || localStorage.getItem('mahsua_theme')) === 'dark') {
             root.setAttribute('data-mode', 'dark');
             themeToggle.innerHTML = '<i class="fas fa-sun"></i> Light';
         }
@@ -635,11 +634,11 @@
             const isDark = root.getAttribute('data-mode') === 'dark';
             if (isDark) {
                 root.removeAttribute('data-mode');
-                localStorage.setItem('mahsua_theme', 'light');
+                localStorage.setItem('theme', 'light');
                 themeToggle.innerHTML = '<i class="fas fa-moon"></i> Dark';
             } else {
                 root.setAttribute('data-mode', 'dark');
-                localStorage.setItem('mahsua_theme', 'dark');
+                localStorage.setItem('theme', 'dark');
                 themeToggle.innerHTML = '<i class="fas fa-sun"></i> Light';
             }
         });
