@@ -179,11 +179,24 @@
             margin: 20px 0 8px;
         }
         .post-body p { margin-bottom: 12px; color: var(--text-secondary); }
-        .post-body ul, .post-body ol {
-            margin: 10px 0 16px 22px;
+        .post-body ul {
+            list-style-type: disc;
+            margin: 8px 0 14px 22px;
             color: var(--text-secondary);
         }
-        .post-body li { margin-bottom: 6px; }
+        .post-body ol {
+            list-style-type: decimal;
+            margin: 8px 0 14px 22px;
+            color: var(--text-secondary);
+        }
+        .post-body li {
+            margin-bottom: 7px;
+            line-height: 1.6;
+        }
+        .post-body li strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
         .post-body a { color: var(--accent-blue); text-decoration: underline; text-underline-offset: 2px; }
         .post-body a.cta-btn,
         .post-body a.apply-btn,
@@ -234,6 +247,12 @@
         }
 
         /* Info cards, Note box, Steps, FAQ (matching Mahsua News card softness) */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 16px;
+            margin: 14px 0 22px;
+        }
         .info-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -243,10 +262,31 @@
         .info-card {
             background: var(--surface-soft);
             border: 1px solid var(--border-color);
+            border-left: 3px solid #ec489a;
             border-radius: 12px;
-            padding: 14px 16px;
+            padding: 18px 20px;
+            margin-bottom: 12px;
         }
-        .info-card strong, .info-card .label {
+        .grid-2 .info-card,
+        .info-grid .info-card {
+            margin-bottom: 0;
+        }
+        .info-card h3 {
+            margin-top: 0 !important;
+            margin-bottom: 10px !important;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .info-card strong {
+            display: inline;
+            font-size: inherit;
+            text-transform: none;
+            letter-spacing: normal;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        .info-card .label {
             display: block;
             font-size: 0.78rem;
             text-transform: uppercase;
@@ -348,22 +388,42 @@
             .post-body tbody th { width: auto; }
         }
         
-        .lang-toggle {
-            background: linear-gradient(135deg, #ec489a, #3b82f6);
-            color: #ffffff;
-            border: none;
-            padding: 0.5rem 1.15rem;
-            border-radius: 60px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            cursor: pointer;
+                .lang-switch-bar {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28);
+            gap: 4px;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            padding: 4px;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.12);
         }
-        .lang-toggle:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(236, 72, 153, 0.38); }
+        .lang-switch-icon {
+            display: inline-flex;
+            align-items: center;
+            padding: 0 6px 0 10px;
+            color: var(--accent-pink);
+            font-size: 1rem;
+        }
+        .lang-pill {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 6px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .lang-pill:hover {
+            color: var(--text-primary);
+        }
+        .lang-pill.active {
+            background: linear-gradient(135deg, #ec489a, #3b82f6);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(236, 72, 153, 0.28);
+        }
         html[data-lang="hi"] .lang-en { display: none !important; }
         html[data-lang="en"] .lang-hi { display: none !important; }
         
@@ -547,7 +607,6 @@
                     <li><a href="../news.html">News</a></li>
                     <li><a href="../index.html#products">Products</a></li>
                     <li><a href="../index.html#contact">Contact</a></li>
-                    <li><button type="button" class="lang-toggle" id="langToggleBtn"><i class="fas fa-language"></i> Switch to English</button></li>
                     <li><button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i> Dark</button></li>
                 </ul>
             </nav>
@@ -555,10 +614,15 @@
     </header>
 
     <main class="container py-8">
-        <div class="mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <a href="../jobs.html" class="btn-outline text-sm">
                 <i class="fas fa-arrow-left"></i> सभी नौकरियां / Back to Jobs
             </a>
+            <div class="lang-switch-bar" role="group" aria-label="Language switcher">
+                <span class="lang-switch-icon" aria-hidden="true"><i class="fas fa-language"></i></span>
+                <button type="button" class="lang-pill active" id="btnLangHi">हिन्दी</button>
+                <button type="button" class="lang-pill" id="btnLangEn">English</button>
+            </div>
         </div>
 
         <article class="glass-card p-6 md:p-10">
@@ -620,30 +684,81 @@
      data-ad-format="auto"
      data-full-width-responsive="true"></ins>
 
-      <h2>महत्वपूर्ण तिथियां और आवेदन शुल्क</h2>
-      <div class="grid-2">
-        <div class="info-card">
-          <h3>महत्वपूर्ण तिथियां</h3>
-          <ul>
-            <li><strong>सांकेतिक सूचना जारी:</strong> दिसम्बर 2026</li>
-            <li><strong>विस्तृत अधिसूचना PDF:</strong> लगभग 4 जनवरी 2027 को संभावित</li>
-            <li><strong>ऑनलाइन आवेदन प्रारंभ:</strong> 5 जनवरी 2027</li>
-            <li><strong>ऑनलाइन आवेदन की अंतिम तिथि:</strong> 3 फरवरी 2027 (रात 11:59 बजे तक)</li>
-            <li><strong>शुल्क भुगतान की अंतिम तिथि:</strong> 3 फरवरी 2027</li>
-            <li><strong>फॉर्म सुधार विंडो:</strong> विस्तृत CEN में सूचित किया जाएगा</li>
-            <li><strong>CBT परीक्षा तिथि:</strong> बाद में घोषित की जाएगी</li>
-            <li><strong>एडमिट कार्ड जारी:</strong> परीक्षा तिथि से 4 दिन पहले</li>
-          </ul>
-        </div>
-        <div class="info-card">
-          <h3>आवेदन शुल्क और बैंक रिफंड नियम</h3>
-          <p style="font-size: 0.9rem; margin-bottom: 8px;">अभ्यर्थियों को परीक्षा शुल्क UPI, नेट बैंकिंग, डेबिट कार्ड या क्रेडिट कार्ड से ऑनलाइन जमा करना होगा। कंप्यूटर आधारित परीक्षा (CBT) में शामिल होने के बाद रेलवे शुल्क सीधे अभ्यर्थी के बैंक खाते में रिफंड करता है।</p>
-          <ul>
-            <li><strong>सामान्य / OBC / EWS:</strong> ₹500 (CBT देने पर ₹400 रिफंड)</li>
-            <li><strong>SC / ST / भूतपूर्व सैनिक / PwBD / ट्रांसजेंडर / EBC:</strong> ₹250 (पूरे ₹250 रिफंड)</li>
-            <li><strong>सभी महिला अभ्यर्थी (किसी भी वर्ग की):</strong> ₹250 (पूरे ₹250 रिफंड)</li>
-          </ul>
-        </div>
+      <h2>महत्वपूर्ण तिथियां (Important Dates)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>विवरण</th>
+              <th>तिथि / जानकारी</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>सांकेतिक सूचना जारी</th>
+              <td>दिसम्बर 2026</td>
+            </tr>
+            <tr>
+              <th>विस्तृत अधिसूचना PDF</th>
+              <td>लगभग 4 जनवरी 2027 को संभावित</td>
+            </tr>
+            <tr>
+              <th>ऑनलाइन आवेदन प्रारंभ</th>
+              <td><strong>5 जनवरी 2027</strong></td>
+            </tr>
+            <tr>
+              <th>ऑनलाइन आवेदन की अंतिम तिथि</th>
+              <td><strong>3 फरवरी 2027</strong> (रात 11:59 बजे तक)</td>
+            </tr>
+            <tr>
+              <th>शुल्क भुगतान की अंतिम तिथि</th>
+              <td>3 फरवरी 2027</td>
+            </tr>
+            <tr>
+              <th>फॉर्म सुधार विंडो</th>
+              <td>विस्तृत CEN में सूचित किया जाएगा</td>
+            </tr>
+            <tr>
+              <th>CBT परीक्षा तिथि</th>
+              <td>बाद में घोषित की जाएगी</td>
+            </tr>
+            <tr>
+              <th>एडमिट कार्ड जारी</th>
+              <td>परीक्षा तिथि से 4 दिन पहले</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>आवेदन शुल्क और बैंक रिफंड नियम</h2>
+      <p>अभ्यर्थियों को परीक्षा शुल्क UPI, नेट बैंकिंग, डेबिट कार्ड या क्रेडिट कार्ड से ऑनलाइन जमा करना होगा। कंप्यूटर आधारित परीक्षा (CBT) में शामिल होने के बाद रेलवे शुल्क सीधे अभ्यर्थी के बैंक खाते में रिफंड करता है।</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>वर्ग (Category)</th>
+              <th>आवेदन शुल्क</th>
+              <th>CBT के बाद रिफंड</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>सामान्य / OBC / EWS</th>
+              <td>₹500</td>
+              <td>₹400 रिफंड</td>
+            </tr>
+            <tr>
+              <th>SC / ST / भूतपूर्व सैनिक / PwBD / ट्रांसजेंडर / EBC</th>
+              <td>₹250</td>
+              <td>पूरे ₹250 रिफंड</td>
+            </tr>
+            <tr>
+              <th>सभी महिला अभ्यर्थी (किसी भी वर्ग की)</th>
+              <td>₹250</td>
+              <td>पूरे ₹250 रिफंड</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="note-box">
@@ -866,30 +981,81 @@
      data-ad-format="auto"
      data-full-width-responsive="true"></ins>
 
-      <h2>Important Dates &amp; Application Fee</h2>
-      <div class="grid-2">
-        <div class="info-card">
-          <h3>Important Dates</h3>
-          <ul>
-            <li><strong>Indicative Notice Released:</strong> December 2026</li>
-            <li><strong>Detailed Notification PDF:</strong> Expected around January 4, 2027</li>
-            <li><strong>Online Application Starts:</strong> January 5, 2027</li>
-            <li><strong>Last Date to Apply Online:</strong> February 3, 2027 (till 11:59 PM)</li>
-            <li><strong>Last Date for Fee Payment:</strong> February 3, 2027</li>
-            <li><strong>Form Correction Window:</strong> To be notified in detailed CEN</li>
-            <li><strong>CBT Exam Date:</strong> To be announced later</li>
-            <li><strong>Admit Card Release:</strong> 4 days prior to exam date</li>
-          </ul>
-        </div>
-        <div class="info-card">
-          <h3>Application Fee &amp; Bank Refund Rules</h3>
-          <p style="font-size: 0.9rem; margin-bottom: 8px;">Candidates must pay the examination fee online via UPI, Net Banking, Debit Card, or Credit Card. Indian Railways refunds the fee directly to the candidate's bank account after they appear in the Computer-Based Test (CBT).</p>
-          <ul>
-            <li><strong>General / OBC / EWS:</strong> ₹500 (₹400 refunded after appearing in CBT)</li>
-            <li><strong>SC / ST / Ex-Servicemen / PwBD / Transgender / EBC:</strong> ₹250 (Full ₹250 refunded after appearing in CBT)</li>
-            <li><strong>All Female Candidates (Any Category):</strong> ₹250 (Full ₹250 refunded after appearing in CBT)</li>
-          </ul>
-        </div>
+      <h2>Important Dates</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Date / Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Indicative Notice Released</th>
+              <td>December 2026</td>
+            </tr>
+            <tr>
+              <th>Detailed Notification PDF</th>
+              <td>Expected around January 4, 2027</td>
+            </tr>
+            <tr>
+              <th>Online Application Starts</th>
+              <td><strong>January 5, 2027</strong></td>
+            </tr>
+            <tr>
+              <th>Last Date to Apply Online</th>
+              <td><strong>February 3, 2027</strong> (till 11:59 PM)</td>
+            </tr>
+            <tr>
+              <th>Last Date for Fee Payment</th>
+              <td>February 3, 2027</td>
+            </tr>
+            <tr>
+              <th>Form Correction Window</th>
+              <td>To be notified in detailed CEN</td>
+            </tr>
+            <tr>
+              <th>CBT Exam Date</th>
+              <td>To be announced later</td>
+            </tr>
+            <tr>
+              <th>Admit Card Release</th>
+              <td>4 days prior to exam date</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Application Fee &amp; Bank Refund Rules</h2>
+      <p>Candidates must pay the examination fee online via UPI, Net Banking, Debit Card, or Credit Card. Indian Railways refunds the fee directly to the candidate's bank account after they appear in the Computer-Based Test (CBT).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Application Fee</th>
+              <th>Refund After CBT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>General / OBC / EWS</th>
+              <td>₹500</td>
+              <td>₹400 refunded</td>
+            </tr>
+            <tr>
+              <th>SC / ST / Ex-Servicemen / PwBD / Transgender / EBC</th>
+              <td>₹250</td>
+              <td>Full ₹250 refunded</td>
+            </tr>
+            <tr>
+              <th>All Female Candidates (Any Category)</th>
+              <td>₹250</td>
+              <td>Full ₹250 refunded</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="note-box">
@@ -1134,24 +1300,30 @@
         
         (function () {
             var rootEl = document.documentElement;
-            var btn = document.getElementById('langToggleBtn');
-            // Always start in Hindi on fresh page load
-            rootEl.setAttribute('data-lang', 'hi');
-            rootEl.setAttribute('lang', 'hi');
-            if (btn) {
-                btn.addEventListener('click', function () {
-                    var current = rootEl.getAttribute('data-lang') || 'hi';
-                    if (current === 'hi') {
-                        rootEl.setAttribute('data-lang', 'en');
-                        rootEl.setAttribute('lang', 'en');
-                        btn.innerHTML = '<i class="fas fa-language"></i> हिन्दी में पढ़ें';
-                    } else {
-                        rootEl.setAttribute('data-lang', 'hi');
-                        rootEl.setAttribute('lang', 'hi');
-                        btn.innerHTML = '<i class="fas fa-language"></i> Switch to English';
-                    }
-                });
+            var btnHi = document.getElementById('btnLangHi');
+            var btnEn = document.getElementById('btnLangEn');
+
+            function setLang(lang) {
+                rootEl.setAttribute('data-lang', lang);
+                rootEl.setAttribute('lang', lang);
+                if (btnHi) btnHi.classList.toggle('active', lang === 'hi');
+                if (btnEn) btnEn.classList.toggle('active', lang === 'en');
+                // Push visible uninitialized AdSense units when switching language
+                setTimeout(function () {
+                    document.querySelectorAll('ins.adsbygoogle').forEach(function (ins) {
+                        if (ins.dataset.adsbygoogleStatus) return;
+                        if (ins.offsetParent !== null) {
+                            try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+                        }
+                    });
+                }, 120);
             }
+
+            // Always start in Hindi on fresh page load
+            setLang('hi');
+
+            if (btnHi) btnHi.addEventListener('click', function () { setLang('hi'); });
+            if (btnEn) btnEn.addEventListener('click', function () { setLang('en'); });
         })();
         
     </script>
