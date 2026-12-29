@@ -20,10 +20,10 @@
     <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
     <link rel="apple-touch-icon" href="./favicon.png">
     <meta name="description" content="Daily updates on Government Jobs including SSC, Indian Railway, Indian Airforce, Indian Army, State PSC, Admit Cards, and Results on MAHSUA Jobs.">
-    <!-- Google Fonts: Outfit + Cinzel -->
+    <!-- Google Fonts: Outfit + Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Cinzel:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -63,7 +63,7 @@
             --shadow-lg: 0 25px 40px -12px rgba(0,0,0,0.5);
         }
         body {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif;
             background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-middle), var(--bg-gradient-end));
             color: var(--text-secondary);
             transition: background 0.3s ease, color 0.2s ease;
@@ -86,7 +86,7 @@
             z-index: 0;
         }
         .container {
-            max-width: 1100px;
+            max-width: 1280px;
             margin: 0 auto;
             padding: 0 24px;
             position: relative;
@@ -142,109 +142,47 @@
             backdrop-filter: blur(16px);
             border: 1px solid var(--glass-border);
             border-radius: 24px;
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
             box-shadow: var(--shadow-sm);
-        }
-
-        /* Long Card Style with Left-Side Image */
-        .job-long-card {
-            display: flex;
-            flex-direction: row;
-            align-items: stretch;
-            text-decoration: none;
-            background: linear-gradient(135deg, #072a4f 0%, #0b3968 55%, #114b86 100%);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 14px;
             overflow: hidden;
-            color: #ffffff;
-            box-shadow: 0 10px 28px -8px rgba(7, 25, 48, 0.35);
-            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
-        .job-long-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 16px 36px -8px rgba(7, 25, 48, 0.5);
-            border-color: rgba(255, 255, 255, 0.32);
+        .job-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(236, 72, 153, 0.5);
+            box-shadow: var(--shadow-lg);
         }
-        .job-thumb-wrap {
-            width: 240px;
-            flex-shrink: 0;
-            position: relative;
-            overflow: hidden;
-            background: #061d36;
-        }
-        .job-thumb-wrap img {
+        .job-card-img {
             width: 100%;
-            height: 100%;
+            height: 195px;
             object-fit: cover;
             display: block;
             transition: transform 0.3s ease;
         }
-        .job-long-card:hover .job-thumb-wrap img {
-            transform: scale(1.04);
+        .job-card:hover .job-card-img {
+            transform: scale(1.03);
         }
-        .job-card-body {
-            flex: 1;
-            padding: 22px 26px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+        .btn-primary {
+            background: linear-gradient(135deg, #ec489a, #3b82f6);
+            color: white; border: none; padding: 0.65rem 1.5rem;
+            border-radius: 40px; font-weight: 600; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+            cursor: pointer;
         }
-        .job-badge {
-            display: inline-block;
-            background: #ff2e55;
-            color: #ffffff;
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            padding: 4px 11px;
-            border-radius: 5px;
-            margin-bottom: 10px;
-            width: fit-content;
-        }
-        .job-long-title {
-            font-size: 1.4rem;
-            font-weight: 800;
-            line-height: 1.3;
-            color: #ffffff;
-            margin-bottom: 8px;
-        }
-        .job-long-desc {
-            font-size: 0.95rem;
-            line-height: 1.55;
-            color: rgba(255, 255, 255, 0.88);
-            margin-bottom: 14px;
-        }
-        .job-long-meta {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.14);
-            font-size: 0.84rem;
-            color: rgba(255, 255, 255, 0.82);
-        }
-        .job-read-more {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: #60efff;
-            font-weight: 700;
-            font-size: 0.88rem;
-        }
-
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4); }
         .search-input {
-            width: 100%; padding: 0.9rem 1.25rem 0.9rem 2.8rem;
+            width: 100%; padding: 0.85rem 1.25rem 0.85rem 2.8rem;
             border-radius: 9999px; border: 1px solid var(--glass-border);
             background: var(--card-bg); color: var(--text-primary);
-            font-family: 'Outfit', sans-serif; outline: none;
+            font-family: 'Outfit', 'Noto Sans Devanagari', sans-serif; outline: none;
             transition: all 0.2s;
         }
         .search-input:focus {
             border-color: #ec489a;
             box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
         }
+        ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
         footer {
             margin-top: 4rem; background: var(--container-bg);
             backdrop-filter: blur(20px); border-top: 1px solid var(--glass-border);
@@ -259,17 +197,12 @@
                 gap: 1rem; text-align: center;
             }
             .nav-links.show { display: flex; }
-            .container { padding: 0 16px; }
-        }
-        @media (max-width: 640px) {
-            .job-long-card { flex-direction: column; }
-            .job-thumb-wrap { width: 100%; height: 170px; }
-            .job-card-body { padding: 18px 20px; }
-            .job-long-title { font-size: 1.22rem; }
+            .container { padding: 0 18px; }
         }
     </style>
+
     <!-- SEO Meta Tags -->
-    <meta name="keywords" content="MAHSUA Jobs, Government Jobs India, SSC Jobs, Railway RRB Recruitment, Indian Airforce Agniveer, Indian Army Rally, Sarkari Naukri, MP Govt Jobs">
+    <meta name="keywords" content="MAHSUA Jobs, RRB Group D 2027, Indian Air Force Recruitment, Government Jobs India, Sarkari Naukri, Latest Job Updates">
     <meta name="author" content="MAHSUA">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://mahsua.com/jobs.html">
@@ -364,7 +297,7 @@
         }
     </style>
 </head>
-<body data-mode="light">
+<body>
     <div id="cursor-dot"></div>
     <div id="comet-trail-container"></div>
     <div id="scrollProgressBar"></div>
@@ -372,136 +305,156 @@
     <header>
         <div class="container">
             <nav>
-                <div class="logo-section">
+                <div class="logo">
                     <a href="./index.html">
-                        <img src="./assets/mahusa logo.png" alt="Mahsua Logo" class="logo-img" onerror="this.src='https://placehold.co/200x60/ec489a/white?text=MAHSUA'">
+                        <img src="./assets/mahusa logo.png" alt="MAHSUA Logo" class="logo-img">
                     </a>
                 </div>
-                <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
-                <ul class="nav-links" id="navMenu">
+                <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+                <ul class="nav-links" id="navLinks">
                     <li><a href="./index.html">Home</a></li>
                     <li><a href="./jobs.html" class="active">Jobs</a></li>
                     <li><a href="./news.html">News</a></li>
                     <li><a href="./index.html#products">Products</a></li>
                     <li><a href="./index.html#contact">Contact</a></li>
+                    <li><button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i> Dark</button></li>
                     <li><a href="https://mbill.mahsua.com/" target="_blank" class="theme-toggle" style="text-decoration: none; display: inline-block;"><i class="fas fa-user-shield"></i> Admin</a></li>
-                    <li><button class="theme-toggle" id="darkModeToggleBtn">🌙 Dark</button></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <main class="container py-10">
-        <!-- Hero Banner -->
-        <section class="glass-card p-8 md:p-10 text-center mb-8">
-            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3" style="background: rgba(236, 72, 153, 0.15); color: var(--accent-pink);">
-                <i class="fas fa-briefcase mr-1"></i> Daily Sarkari &amp; Defence Job Portal
+        <!-- Hero Header -->
+        <section class="text-center mb-10">
+            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-4" style="background: rgba(236, 72, 153, 0.12); color: var(--accent-pink); border: 1px solid var(--glass-border);">
+                <i class="fas fa-briefcase mr-1"></i> Latest Jobs &amp; Recruitment Alerts
             </span>
-            <h1 class="text-3xl sm:text-5xl font-extrabold mb-3 gradient-heading">MAHSUA Jobs</h1>
-            <p class="max-w-2xl mx-auto text-base sm:text-lg" style="color: var(--text-muted);">
-                Daily updates on Government Jobs — Indian Air Force, SSC, Railway, Indian Army, and State Recruitments.
+            <h1 class="text-4xl md:text-5xl font-extrabold gradient-heading mb-4">MAHSUA Jobs</h1>
+            <p class="text-base md:text-lg max-w-2xl mx-auto" style="color: var(--text-muted);">
+                Daily updates on Government &amp; Corporate Jobs — Railway (RRB), Indian Air Force, SSC, Army, and State Recruitments in Hindi &amp; English.
             </p>
         </section>
 
-        <!-- Search Bar (Scales to 50+ Categories) -->
-        <section class="mb-8">
-            <div class="relative max-w-2xl mx-auto">
-                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 opacity-60"></i>
-                <input type="text" id="jobSearch" class="search-input" placeholder="Search any job by department, post, qualification, or date (e.g. Air Force, 284, SSC, Railway)...">
+        <!-- Search Bar -->
+        <section class="max-w-xl mx-auto mb-10">
+            <div class="relative">
+                <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 opacity-50"></i>
+                <input type="text" id="jobSearch" class="search-input" placeholder="Search job by department, post, qualification, or date (e.g. RRB, Group D, Air Force)...">
             </div>
         </section>
 
+        <!-- AdSense Display Unit (Unboxed - collapses if unfilled) -->
+        <div class="my-6">
+            <!-- Display ads -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-9351361840615541"
+     data-ad-slot="6113505792"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+        </div>
 
-        
-        <!-- Long Card Job Listings with Left-Side Image -->
-        <!-- HOW TO ADD A NEW JOB: Copy one <a href="./jobs/your_job_file.html" class="job-long-card job-card"> block below and paste it at the top of #jobsList -->
-        <section id="jobsList" class="flex flex-col gap-5">
+        <!-- Job Cards Grid (Same 3-column layout as MAHSUA News) -->
+        <section id="jobsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             <!-- 1. RRB Group D Recruitment 2027 (CEN 10/2026) – 35,600 Posts -->
-            <a href="./jobs/rrb_group_d_recruitment_2027_cen_10_2026.html" class="job-long-card job-card">
-                <div class="job-thumb-wrap">
-                    <img src="./job_assets/rrb_group_d_2027.jpg" alt="RRB Group D Recruitment 2027 (CEN 10/2026) – 35,600 Posts">
-                </div>
-                <div class="job-card-body">
-                    <div>
-                        <span class="job-badge">Railway Recruitment</span>
-                        <h2 class="job-long-title">RRB Group D Recruitment 2027 (CEN 10/2026) – 35,600 Posts</h2>
-                        <p class="job-long-desc">
-                            Railway Recruitment Board (RRB) invites online applications for <strong>35,600 Level-1 (Group D)</strong> vacancies for Class 10th pass / ITI / NAC candidates. Applications open on <strong>5 January 2027</strong> and close on <strong>3 February 2027</strong>.
+            <article class="glass-card flex flex-col justify-between job-card">
+                <div>
+                    <img src="./job_assets/rrb_group_d_2027.jpg" alt="RRB Group D Recruitment 2027 (CEN 10/2026) – 35,600 Posts" class="job-card-img">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(236, 72, 153, 0.15); color: var(--accent-pink);">
+                                <i class="fas fa-train mr-1"></i> रेलवे भर्ती
+                            </span>
+                            <span class="text-xs font-medium opacity-75">Last Date: 3 Feb 2027</span>
+                        </div>
+                        <h2 class="text-xl font-bold mb-2" style="color: var(--text-primary);">RRB Group D भर्ती 2027 (CEN 10/2026) – 35,600 पद</h2>
+                        <p class="text-sm" style="color: var(--text-muted);">
+                            भारतीय रेलवे में <strong>35,600 लेवल-1 (ग्रुप D)</strong> पदों पर 10वीं पास / ITI / NAC उम्मीदवारों के लिए ऑनलाइन आवेदन <strong>5 जनवरी से 3 फरवरी 2027</strong> तक। (हिन्दी / English)
                         </p>
                     </div>
-                    <div class="job-long-meta">
-                        <div class="flex flex-wrap gap-4">
-                            <span><i class="fas fa-users mr-1"></i> 35,600 Posts</span>
-                            <span><i class="far fa-calendar-check mr-1"></i> Last Date: 3 Feb 2027</span>
-                        </div>
-                        <span class="job-read-more">View Full Details &amp; Apply <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <div class="px-6 pb-6">
+                    <div class="flex items-center justify-between text-xs opacity-75 mb-3">
+                        <span><i class="fas fa-users mr-1"></i> 35,600 पद</span>
+                        <span><i class="fas fa-language mr-1"></i> हिन्दी • English</span>
                     </div>
+                    <a href="./jobs/rrb_group_d_recruitment_2027_cen_10_2026.html" class="btn-primary w-full justify-center text-sm">
+                        <i class="fas fa-book-open mr-1"></i> पूरी जानकारी पढ़ें
+                    </a>
                 </div>
-            </a>
+            </article>
 
-
-
-            <!-- 1. Indian Air Force Recruitment – 284 Vacancies -->
-            <a href="./jobs/indian_air_force_recruitment_284_vacancies.html" class="job-long-card job-card">
-                <div class="job-thumb-wrap">
-                    <img src="./job_assets/image1.jpg" alt="Indian Air Force Recruitment – 284 Vacancies">
-                </div>
-                <div class="job-card-body">
-                    <div>
-                        <span class="job-badge">Defence Recruitment</span>
-                        <h2 class="job-long-title">Indian Air Force Recruitment – 284 Vacancies</h2>
-                        <p class="job-long-desc">
-                            Applications are invited across Flying, Ground Duty (Technical &amp; Non-Technical), GATE Score Entry, and NCC Special Entry. Online applications opened on <strong>12 November 2026</strong> and close on <strong>11 December 2026</strong>.
+            <!-- 2. Indian Air Force Recruitment – 284 Vacancies -->
+            <article class="glass-card flex flex-col justify-between job-card">
+                <div>
+                    <img src="./job_assets/image1.jpg" alt="Indian Air Force Recruitment – 284 Vacancies" class="job-card-img">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(59, 130, 246, 0.15); color: var(--accent-blue);">
+                                <i class="fas fa-fighter-jet mr-1"></i> Defence
+                            </span>
+                            <span class="text-xs font-medium opacity-75">Last Date: 11 Dec 2026</span>
+                        </div>
+                        <h2 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Indian Air Force Recruitment – 284 Vacancies</h2>
+                        <p class="text-sm" style="color: var(--text-muted);">
+                            Applications invited across Flying, Ground Duty (Technical &amp; Non-Technical), GATE Score Entry, and NCC Special Entry. Online window: <strong>12 Nov – 11 Dec 2026</strong>.
                         </p>
                     </div>
-                    <div class="job-long-meta">
-                        <div class="flex flex-wrap gap-4">
-                            <span><i class="fas fa-users mr-1"></i> 284 Posts</span>
-                            <span><i class="far fa-calendar-check mr-1"></i> Last Date: 11 Dec 2026</span>
-                        </div>
-                        <span class="job-read-more">View Full Details &amp; Apply <i class="fas fa-arrow-right"></i></span>
+                </div>
+                <div class="px-6 pb-6">
+                    <div class="flex items-center justify-between text-xs opacity-75 mb-3">
+                        <span><i class="fas fa-users mr-1"></i> 284 Posts</span>
+                        <span><i class="fas fa-shield-alt mr-1"></i> IAF Entry</span>
                     </div>
+                    <a href="./jobs/indian_air_force_recruitment_284_vacancies.html" class="btn-primary w-full justify-center text-sm">
+                        View Full Details <i class="fas fa-arrow-right"></i>
+                    </a>
                 </div>
-            </a>
+            </article>
 
-
-            <!-- 2. Junior HR Executive – Zevo360 Technologies (Hindi) -->
-            <a href="./jobs/junior_hr_executive_zevo360_indore.html" class="job-long-card job-card">
-                <div class="job-thumb-wrap">
-                    <img src="./job_assets/image5.jpg" alt="जूनियर HR एग्जीक्यूटिव भर्ती – Zevo360 Technologies (इंदौर)">
-                </div>
-                <div class="job-card-body">
-                    <div>
-                        <span class="job-badge">कॉर्पोरेट / HR भर्ती</span>
-                        <h2 class="job-long-title">जूनियर HR एग्जीक्यूटिव (Junior HR Executive) – Zevo360 Technologies (इंदौर)</h2>
-                        <p class="job-long-desc">
+            <!-- 3. Junior HR Executive – Zevo360 Technologies (Indore) -->
+            <article class="glass-card flex flex-col justify-between job-card">
+                <div>
+                    <img src="./job_assets/image5.jpg" alt="जूनियर HR एग्जीक्यूटिव भर्ती – Zevo360 Technologies (इंदौर)" class="job-card-img">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(34, 197, 94, 0.15); color: var(--accent-green);">
+                                <i class="fas fa-building mr-1"></i> कॉर्पोरेट / HR
+                            </span>
+                            <span class="text-xs font-medium opacity-75">इंदौर (On-site)</span>
+                        </div>
+                        <h2 class="text-xl font-bold mb-2" style="color: var(--text-primary);">जूनियर HR एग्जीक्यूटिव – Zevo360 Technologies</h2>
+                        <p class="text-sm" style="color: var(--text-muted);">
                             Zevo Parenting (Zevo360 Technologies) में इंदौर (ऑन-साइट) के लिए भर्ती। रिक्रूटमेंट और ऑनबोर्डिंग में न्यूनतम 1 वर्ष का अनुभव और स्नातक डिग्री आवश्यक।
                         </p>
                     </div>
-                    <div class="job-long-meta">
-                        <div class="flex flex-wrap gap-4">
-                            <span><i class="fas fa-map-marker-alt mr-1"></i> इंदौर (On-site)</span>
-                            <span><i class="fas fa-briefcase mr-1"></i> अनुभव: 1+ वर्ष</span>
-                        </div>
-                        <span class="job-read-more">पूरी जानकारी व आवेदन करें <i class="fas fa-arrow-right"></i></span>
-                    </div>
                 </div>
-            </a>
+                <div class="px-6 pb-6">
+                    <div class="flex items-center justify-between text-xs opacity-75 mb-3">
+                        <span><i class="fas fa-map-marker-alt mr-1"></i> इंदौर</span>
+                        <span><i class="fas fa-briefcase mr-1"></i> 1+ वर्ष अनुभव</span>
+                    </div>
+                    <a href="./jobs/junior_hr_executive_zevo360_indore.html" class="btn-primary w-full justify-center text-sm">
+                        पूरी जानकारी देखें <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
 
         </section>
 
-
-        <!-- Google AdSense Responsive Unit -->
-        <div class="glass-card p-4 my-6 text-center" style="border-radius: 16px;">
-            <div class="text-[11px] uppercase tracking-widest opacity-60 mb-2">Advertisement</div>
-            <ins class="adsbygoogle"
-                 style="display:block"
-                 data-ad-client="ca-pub-9351361840615541"
-                 data-ad-format="auto"
-                 data-full-width-responsive="true"></ins>
-            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        <!-- AdSense Display Unit (Unboxed - collapses if unfilled) -->
+        <div class="my-8">
+            <!-- Display ads -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-9351361840615541"
+     data-ad-slot="6113505792"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
         </div>
+
         <div id="noJobsMsg" class="hidden text-center py-12 glass-card mt-6">
             <p class="text-lg font-semibold">No matching job updates found.</p>
             <p class="text-sm opacity-75 mt-1">Try a different keyword in the search box.</p>
@@ -517,103 +470,83 @@
                 <a href="./news.html" class="hover:underline">News</a> <span>•</span>
                 <a href="./index.html#about" class="hover:underline">About</a> <span>•</span>
                 <a href="./index.html#contact" class="hover:underline">Contact</a> <span>•</span>
-                <a href="https://technology.mahsua.com/pages/privacy-policy.html" class="hover:underline">Privacy</a> <span>•</span>
-                <a href="https://technology.mahsua.com/pages/terms-and-condition.html" class="hover:underline">Terms and Conditions</a>
+                <a href="./privacy-policy.html" class="hover:underline">Privacy Policy</a> <span>•</span>
+                <a href="./terms.html" class="hover:underline">Terms</a> <span>•</span>
+                <a href="./disclaimer.html" class="hover:underline">Disclaimer</a>
             </div>
         </div>
     </footer>
 
     <script>
-        function initTheme() {
-            const saved = localStorage.getItem('theme') || 'light';
-            document.body.setAttribute('data-mode', saved);
-            const toggleBtn = document.getElementById('darkModeToggleBtn');
-            if (toggleBtn) toggleBtn.innerText = saved === 'light' ? '🌙 Dark' : '☀️ Light';
+        const themeToggle = document.getElementById('themeToggle');
+        const root = document.documentElement;
+        if (localStorage.getItem('mahsua_theme') === 'dark') {
+            root.setAttribute('data-mode', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i> Light';
         }
-        function toggleDarkMode() {
-            const current = document.body.getAttribute('data-mode');
-            const newMode = current === 'dark' ? 'light' : 'dark';
-            document.body.setAttribute('data-mode', newMode);
-            localStorage.setItem('theme', newMode);
-            const btn = document.getElementById('darkModeToggleBtn');
-            if (btn) btn.innerText = newMode === 'light' ? '🌙 Dark' : '☀️ Light';
-        }
-        document.getElementById('darkModeToggleBtn')?.addEventListener('click', toggleDarkMode);
-        initTheme();
+        themeToggle.addEventListener('click', () => {
+            const isDark = root.getAttribute('data-mode') === 'dark';
+            if (isDark) {
+                root.removeAttribute('data-mode');
+                localStorage.setItem('mahsua_theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> Dark';
+            } else {
+                root.setAttribute('data-mode', 'dark');
+                localStorage.setItem('mahsua_theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> Light';
+            }
+        });
+
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navLinks = document.getElementById('navLinks');
+        hamburgerBtn.addEventListener('click', () => navLinks.classList.toggle('show'));
 
         window.addEventListener('scroll', () => {
-            const winScroll = document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - window.innerHeight;
-            if (height > 0) {
-                document.getElementById('scrollProgressBar').style.width = ((winScroll / height) * 100) + '%';
-            }
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById('scrollProgressBar').style.width = (height > 0 ? (winScroll / height) * 100 : 0) + '%';
         });
 
-        window.toggleMobileMenu = function() {
-            document.getElementById('navMenu').classList.toggle('show');
-        }
-
-        const searchInput = document.getElementById('jobSearch');
+        const jobSearch = document.getElementById('jobSearch');
         const jobCards = document.querySelectorAll('.job-card');
         const noJobsMsg = document.getElementById('noJobsMsg');
-
-        searchInput.addEventListener('input', () => {
-            const query = searchInput.value.toLowerCase().trim();
-            let visibleCount = 0;
+        jobSearch.addEventListener('input', () => {
+            const q = jobSearch.value.trim().toLowerCase();
+            let visible = 0;
             jobCards.forEach(card => {
-                const text = card.innerText.toLowerCase();
-                if (!query || text.includes(query)) {
-                    card.style.display = 'flex';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
-                }
+                const show = card.innerText.toLowerCase().includes(q);
+                card.style.display = show ? 'flex' : 'none';
+                if (show) visible++;
             });
-            noJobsMsg.classList.toggle('hidden', visibleCount > 0);
+            noJobsMsg.classList.toggle('hidden', visible > 0);
         });
     </script>
-
-    <!-- Floating WhatsApp Channel Button -->
-    <style>
-        .wa-float-btn {
-            position: fixed;
-            bottom: 22px;
-            right: 22px;
-            z-index: 999;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, #25D366, #128C7E);
-            color: #ffffff;
-            text-decoration: none;
-            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-weight: 700;
-            font-size: 0.92rem;
-            padding: 12px 18px;
-            border-radius: 9999px;
-            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .wa-float-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.55);
-        }
-        @media (max-width: 600px) {
-            .wa-float-btn {
-                bottom: 16px;
-                right: 16px;
-                padding: 10px 14px;
-                font-size: 0.84rem;
+    <script>
+(function () {
+    function pushVisibleAds() {
+        var ads = document.querySelectorAll('ins.adsbygoogle');
+        ads.forEach(function (ins) {
+            if (ins.dataset.adsbygoogleStatus) return;
+            if (ins.offsetParent !== null) {
+                try {
+                    (window.adsbygoogle = window.adsbygoogle || []).push({});
+                } catch (e) {}
             }
-        }
-    </style>
-    <a href="https://whatsapp.com/channel/0029VbAvjmB6BIEpZYetn73c" target="_blank" rel="noopener noreferrer" class="wa-float-btn" aria-label="Follow Mahsua WhatsApp Channel for Daily Updates">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10-9.969-10zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .578.016c.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.609.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
-        </svg>
-        <span>Follow Updates</span>
-    </a>
-    
+        });
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', pushVisibleAds);
+    } else {
+        pushVisibleAds();
+    }
+    var langBtn = document.getElementById('langToggleBtn');
+    if (langBtn) {
+        langBtn.addEventListener('click', function () {
+            setTimeout(pushVisibleAds, 120);
+        });
+    }
+})();
+</script>
     <script id="mahsua-comet-cursor-script">
         (() => {
             const cursorDot = document.getElementById('cursor-dot');
