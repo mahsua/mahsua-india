@@ -334,38 +334,58 @@
       color: var(--primary);
     }
 
-    .table-wrapper {
+    .table-wrapper,
+    .table-wrap {
       overflow-x: auto;
-      margin: 16px 0;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      margin: 16px 0 22px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
+      color: #1e293b;
     }
 
-    th {
-      background-color: var(--primary);
-      color: var(--white);
+    thead th {
+      background-color: #f1f5f9;
+      color: #0f172a;
       font-weight: 600;
-      padding: 12px 14px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    tbody th {
+      background-color: #f8fafc;
+      color: #334155;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      width: 36%;
     }
 
     td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #1e293b;
     }
 
-    tr:nth-child(even) {
-      background-color: #f9fbfd;
-    }
-
-    tr:last-child td {
+    tbody tr:last-child th,
+    tbody tr:last-child td {
       border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) td {
+      background-color: #fcfdff;
+    }
+
+    /* Hide unfilled AdSense units so no empty gap appears */
+    ins.adsbygoogle[data-ad-status="unfilled"] {
+      display: none !important;
     }
 
     .text-center {
@@ -527,7 +547,6 @@
       }
       html[data-lang="hi"] .lang-en { display: none !important; }
       html[data-lang="en"] .lang-hi { display: none !important; }
-      .table-wrap { overflow-x: auto; margin: 14px 0 22px; }
       .note-box {
         background: #fff8e6;
         border-left: 4px solid #f59e0b;
@@ -692,16 +711,13 @@
         </table>
       </div>
 
-      <!-- Horizontal Full Size -->
+      <!-- Display ads -->
       <ins class="adsbygoogle"
-          style="display:block; margin: 20px 0;"
-          data-ad-client="ca-pub-9351361840615541"
-          data-ad-slot="5893405602"
-          data-ad-format="auto"
-          data-full-width-responsive="true"></ins>
-      <script>
-          (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
+           style="display:block"
+           data-ad-client="ca-pub-9351361840615541"
+           data-ad-slot="6113505792"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
 
       <h2>महत्वपूर्ण तिथियां और आवेदन शुल्क</h2>
       <div class="grid-2">
@@ -782,16 +798,13 @@
         <li><strong>अनुमानित कुल / इन-हैंड वेतन:</strong> पोस्टिंग स्थान के अनुसार प्रारंभ में लगभग <strong>₹29,000 से ₹34,000 प्रति माह</strong>।</li>
       </ul>
 
-      <!-- Horizontal Full Size -->
+      <!-- Display ads -->
       <ins class="adsbygoogle"
-          style="display:block; margin: 20px 0;"
-          data-ad-client="ca-pub-9351361840615541"
-          data-ad-slot="5893405602"
-          data-ad-format="auto"
-          data-full-width-responsive="true"></ins>
-      <script>
-          (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
+           style="display:block"
+           data-ad-client="ca-pub-9351361840615541"
+           data-ad-slot="6113505792"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
 
       <h2>चयन प्रक्रिया (Selection Process)</h2>
       <p>चयन चार चरणों में होगा। अंतिम मेरिट सूची कंप्यूटर आधारित परीक्षा (CBT) में प्राप्त नॉर्मलाइज़्ड अंकों के आधार पर तैयार की जाएगी।</p>
@@ -908,16 +921,13 @@
         <p>CBT में शामिल होने के बाद सामान्य, OBC और EWS अभ्यर्थियों को ₹400 रिफंड मिलते हैं, जबकि SC, ST, PwBD, EBC और सभी महिला अभ्यर्थियों को पूरे ₹250 रिफंड मिलते हैं।</p>
       </div>
 
-      <!-- Horizontal Full Size -->
+      <!-- Display ads -->
       <ins class="adsbygoogle"
-          style="display:block; margin: 20px 0;"
-          data-ad-client="ca-pub-9351361840615541"
-          data-ad-slot="5893405602"
-          data-ad-format="auto"
-          data-full-width-responsive="true"></ins>
-      <script>
-          (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
+           style="display:block"
+           data-ad-client="ca-pub-9351361840615541"
+           data-ad-slot="6113505792"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
 
       <div style="text-align: center; margin-top: 24px;">
         <a href="https://rrbapply.gov.in" target="_blank" rel="noopener noreferrer" class="apply-btn" style="display: inline-block; background: var(--success); color: #fff; text-decoration: none; padding: 13px 28px; border-radius: 8px; font-weight: 700;">
@@ -947,16 +957,13 @@
         </table>
       </div>
 
-      <!-- Horizontal Full Size -->
+      <!-- Display ads -->
       <ins class="adsbygoogle"
-          style="display:block; margin: 20px 0;"
-          data-ad-client="ca-pub-9351361840615541"
-          data-ad-slot="5893405602"
-          data-ad-format="auto"
-          data-full-width-responsive="true"></ins>
-      <script>
-          (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
+           style="display:block"
+           data-ad-client="ca-pub-9351361840615541"
+           data-ad-slot="6113505792"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
 
       <h2>Important Dates &amp; Application Fee</h2>
       <div class="grid-2">
@@ -1037,16 +1044,13 @@
         <li><strong>Estimated Gross / In-Hand Salary:</strong> Approximately <strong>₹29,000 to ₹34,000 per month</strong> at entry level depending on posting location.</li>
       </ul>
 
-      <!-- Horizontal Full Size -->
+      <!-- Display ads -->
       <ins class="adsbygoogle"
-          style="display:block; margin: 20px 0;"
-          data-ad-client="ca-pub-9351361840615541"
-          data-ad-slot="5893405602"
-          data-ad-format="auto"
-          data-full-width-responsive="true"></ins>
-      <script>
-          (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
+           style="display:block"
+           data-ad-client="ca-pub-9351361840615541"
+           data-ad-slot="6113505792"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
 
       <h2>Selection Process</h2>
       <p>Selection involves four stages. Final merit is prepared strictly based on normalized marks scored in the Computer-Based Test (CBT).</p>
@@ -1163,16 +1167,13 @@
         <p>General, OBC, and EWS candidates receive a ₹400 refund, while SC, ST, PwBD, EBC, and all female candidates receive a full ₹250 refund after appearing in the CBT.</p>
       </div>
 
-      <!-- Horizontal Full Size -->
+      <!-- Display ads -->
       <ins class="adsbygoogle"
-          style="display:block; margin: 20px 0;"
-          data-ad-client="ca-pub-9351361840615541"
-          data-ad-slot="5893405602"
-          data-ad-format="auto"
-          data-full-width-responsive="true"></ins>
-      <script>
-          (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
+           style="display:block"
+           data-ad-client="ca-pub-9351361840615541"
+           data-ad-slot="6113505792"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
 
       <div style="text-align: center; margin-top: 24px;">
         <a href="https://rrbapply.gov.in" target="_blank" rel="noopener noreferrer" class="apply-btn" style="display: inline-block; background: var(--success); color: #fff; text-decoration: none; padding: 13px 28px; border-radius: 8px; font-weight: 700;">
@@ -1330,5 +1331,31 @@
             });
         })();
     </script>
+  <script>
+    (function () {
+      function pushVisibleAds() {
+        var ads = document.querySelectorAll('ins.adsbygoogle');
+        ads.forEach(function (ins) {
+          if (ins.dataset.adsbygoogleStatus) return;
+          if (ins.offsetParent !== null) {
+            try {
+              (window.adsbygoogle = window.adsbygoogle || []).push({});
+            } catch (e) {}
+          }
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', pushVisibleAds);
+      } else {
+        pushVisibleAds();
+      }
+      var langBtn = document.getElementById('langToggleBtn');
+      if (langBtn) {
+        langBtn.addEventListener('click', function () {
+          setTimeout(pushVisibleAds, 120);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
