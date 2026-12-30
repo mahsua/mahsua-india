@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, follow">
+    <title>404 — Page Not Found | MAHSUA</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-gradient-start: #ffe6f0;
+            --bg-gradient-middle: #e0f3ff;
+            --bg-gradient-end: #e6ffe6;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --glass-border: rgba(236, 72, 153, 0.25);
+            --text-primary: #1a202c;
+            --text-muted: #4a5568;
+            --shadow-sm: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+        [data-mode="dark"] {
+            --bg-gradient-start: #1a1a2e;
+            --bg-gradient-middle: #16213e;
+            --bg-gradient-end: #0f3460;
+            --card-bg: rgba(30, 41, 59, 0.92);
+            --glass-border: rgba(236, 72, 153, 0.35);
+            --text-primary: #e2e8f0;
+            --text-muted: #94a3b8;
+            --shadow-sm: 0 20px 35px -12px rgba(0, 0, 0, 0.45);
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-middle), var(--bg-gradient-end));
+            color: var(--text-primary);
+        }
+        .card {
+            max-width: 560px;
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            box-shadow: var(--shadow-sm);
+            padding: 40px 28px;
+            text-align: center;
+        }
+        .logo { height: 48px; width: auto; margin-bottom: 18px; }
+        .code {
+            font-size: clamp(4rem, 12vw, 6rem);
+            font-weight: 800;
+            line-height: 1;
+            background: linear-gradient(135deg, #ec489a, #3b82f6, #22c55e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+        h1 { font-size: 1.5rem; margin-bottom: 10px; }
+        p { color: var(--text-muted); line-height: 1.6; margin-bottom: 26px; font-size: 0.98rem; }
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .btn-primary, .btn-outline {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 10px 18px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #ec489a, #3b82f6);
+            color: #fff;
+        }
+        .btn-outline {
+            border: 1.5px solid var(--glass-border);
+            color: var(--text-primary);
+            background: transparent;
+        }
+        .btn-primary:hover, .btn-outline:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body data-mode="light">
+    <main class="card">
+        <a href="/"><img src="/assets/mahusa%20logo.png" alt="MAHSUA Logo" class="logo"></a>
+        <div class="code">404</div>
+        <h1>Page not found</h1>
+        <p>The page you’re looking for may have moved, expired, or been mistyped. Head back to explore MAHSUA’s latest updates.</p>
+        <div class="links">
+            <a href="/" class="btn-primary"><i class="fas fa-home"></i> Home</a>
+            <a href="/jobs.html" class="btn-outline"><i class="fas fa-briefcase"></i> Jobs</a>
+            <a href="/news.html" class="btn-outline"><i class="fas fa-newspaper"></i> News</a>
+            <a href="/mahsua-digital/mahsua-mart.html" class="btn-outline"><i class="fas fa-store"></i> Mahsua Mart</a>
+        </div>
+    </main>
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.setAttribute('data-mode', 'dark');
+        }
+    </script>
+</body>
+</html>

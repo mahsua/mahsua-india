@@ -182,6 +182,7 @@
             border-color: #ec489a;
             box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
         }
+        ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
         footer {
             margin-top: 4rem; background: var(--container-bg);
             backdrop-filter: blur(20px); border-top: 1px solid var(--glass-border);
@@ -313,7 +314,7 @@
                     <li><a href="./news.html" class="active">News</a></li>
                     <li><a href="./index.html#products">Products</a></li>
                     <li><a href="./index.html#contact">Contact</a></li>
-                    <li><a href="https://mbill.mahsua.com/" target="_blank" class="theme-toggle" style="text-decoration: none; display: inline-block;"><i class="fas fa-user-shield"></i> Admin</a></li>
+                    <li><a href="https://mbill.mahsua.com/" target="_blank" rel="noopener noreferrer" class="theme-toggle" style="text-decoration: none; display: inline-block;"><i class="fas fa-user-shield"></i> Admin</a></li>
                     <li><button class="theme-toggle" id="darkModeToggleBtn">🌙 Dark</button></li>
                 </ul>
             </nav>
@@ -353,9 +354,32 @@
         </div>
         <!-- News Grid with Top Images -->
         <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <article class="glass-card flex flex-col justify-between news-card">
+                <div>
+                    <img src="./news_assets/rewa_bike_accident_30_dec_2026.jpg" alt="सुबह की ताजा खबरें रीवा सतना 30 दिसम्बर 2026" class="news-card-img" loading="lazy">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(236, 72, 153, 0.15); color: var(--accent-pink);">
+                                <i class="fas fa-bolt mr-1"></i> रीवा • सतना
+                            </span>
+                            <span class="text-xs font-medium opacity-75">30 Dec 2026</span>
+                        </div>
+                        <h2 class="text-xl font-bold mb-2" style="color: var(--text-primary);">सुबह की ताजा खबरें: रीवा | सतना</h2>
+                        <p class="text-sm" style="color: var(--text-muted);">
+                            तहसीलदारों के प्रभार में बदलाव, सीवर लाइन अल्टीमेटम, 'अनुगूंज' महोत्सव, नागौद स्कूल बस हादसा, सतना-रीवा रेल दोहरीकरण स्पीड ट्रायल व कोहरे का अलर्ट।
+                        </p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6">
+                    <a href="./news/subah_ki_taja_khabre_rewa_satna_30_dec_2026.html" class="btn-primary w-full justify-center text-sm">
+                        <i class="fas fa-book-open mr-2"></i> पूरी खबर पढ़ें
+                    </a>
+                </div>
+            </article>
+
                                     <article class="glass-card flex flex-col justify-between news-card">
                 <div>
-                    <img src="./news_assets/rewa_satna_fog_weather_29_dec_2026.jpg" alt="सुबह की ताजा खबरें रीवा सतना 29 दिसम्बर 2026" class="news-card-img">
+                    <img src="./news_assets/rewa_satna_fog_weather_29_dec_2026.jpg" alt="सुबह की ताजा खबरें रीवा सतना 29 दिसम्बर 2026" class="news-card-img" loading="lazy">
                     <div class="p-6">
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(236, 72, 153, 0.15); color: var(--accent-pink);">
@@ -378,7 +402,7 @@
 
 <article class="glass-card flex flex-col justify-between news-card">
                 <div>
-                    <img src="./news_assets/rewa_cold_wave_school_timing_20_dec_2026.jpg" alt="सुबह की ताजा खबरें रीवा सतना 20 दिसम्बर 2026" class="news-card-img">
+                    <img src="./news_assets/rewa_cold_wave_school_timing_20_dec_2026.jpg" alt="सुबह की ताजा खबरें रीवा सतना 20 दिसम्बर 2026" class="news-card-img" loading="lazy">
                     <div class="p-6">
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(236, 72, 153, 0.15); color: var(--accent-pink);">
@@ -401,7 +425,7 @@
 
 <article class="glass-card flex flex-col justify-between news-card">
                 <div>
-                    <img src="./news_assets/jan_sunwai_rewa_12_dec_2026.jpg" alt="सुबह की ताजा खबरें रीवा सतना 12 दिसम्बर 2026" class="news-card-img">
+                    <img src="./news_assets/jan_sunwai_rewa_12_dec_2026.jpg" alt="सुबह की ताजा खबरें रीवा सतना 12 दिसम्बर 2026" class="news-card-img" loading="lazy">
                     <div class="p-6">
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(236, 72, 153, 0.15); color: var(--accent-pink);">
@@ -424,7 +448,7 @@
 
             <article class="glass-card flex flex-col justify-between news-card">
                 <div>
-                    <img src="./news_assets/nagod_bus_accident_11_dec_2026.jpg" alt="सुबह की ताजा खबरें रीवा सतना 11 दिसम्बर 2026" class="news-card-img">
+                    <img src="./news_assets/nagod_bus_accident_11_dec_2026.jpg" alt="सुबह की ताजा खबरें रीवा सतना 11 दिसम्बर 2026" class="news-card-img" loading="lazy">
                     <div class="p-6">
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(236, 72, 153, 0.15); color: var(--accent-pink);">
@@ -447,7 +471,7 @@
 
             <article class="glass-card flex flex-col justify-between news-card">
                 <div>
-                    <img src="./news_assets/aps_university_rewa_10_dec_2026.jpg" alt="सुबह की ताजा खबरें रीवा सतना 10 दिसम्बर 2026" class="news-card-img">
+                    <img src="./news_assets/aps_university_rewa_10_dec_2026.jpg" alt="सुबह की ताजा खबरें रीवा सतना 10 दिसम्बर 2026" class="news-card-img" loading="lazy">
                     <div class="p-6">
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(236, 72, 153, 0.15); color: var(--accent-pink);">
@@ -470,7 +494,7 @@
 
             <article class="glass-card flex flex-col justify-between news-card">
                 <div>
-                    <img src="./news_assets/image10.jpg" alt="सुबह की ताजा खबरें रीवा सतना 09 दिसम्बर 2026" class="news-card-img">
+                    <img src="./news_assets/image10.jpg" alt="सुबह की ताजा खबरें रीवा सतना 09 दिसम्बर 2026" class="news-card-img" loading="lazy">
                     <div class="p-6">
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background: rgba(236, 72, 153, 0.15); color: var(--accent-pink);">
