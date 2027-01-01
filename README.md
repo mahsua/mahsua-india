@@ -144,6 +144,6 @@ Then visit `http://localhost:8000`.
 
 ## License
 
-Copyright © 2026 **MAHSUA**. **All Rights Reserved.**
+Copyright © 2026–2027 **MAHSUA**. **All Rights Reserved.**
 
 See [LICENSE](./LICENSE) for full terms. No part of this repository, its code, brand assets, or content may be copied, modified, or redistributed without prior written permission from MAHSUA.
